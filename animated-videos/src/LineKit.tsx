@@ -285,8 +285,9 @@ export const Rows: React.FC<{x: number; y: number; w?: number; title?: string; r
 
 // ---------- line icons ----------
 // Each icon is drawn on with its stroke (draw = 0..1), then glows. Size is the box edge in px.
-type IconName = 'calendar' | 'clock' | 'hourglass' | 'gift' | 'school' | 'building' | 'doc' | 'cert' | 'briefcase' | 'globe' | 'bell' | 'shield' | 'bank' | 'phone' | 'search' | 'door' | 'question' | 'arrow' | 'network' | 'cart' | 'box' | 'tag' | 'coin' | 'eye' | 'chat' | 'star' | 'lock' | 'chart';
+type IconName = 'bulb' | 'calendar' | 'clock' | 'hourglass' | 'gift' | 'school' | 'building' | 'doc' | 'cert' | 'briefcase' | 'globe' | 'bell' | 'shield' | 'bank' | 'phone' | 'search' | 'door' | 'question' | 'arrow' | 'network' | 'cart' | 'box' | 'tag' | 'coin' | 'eye' | 'chat' | 'star' | 'lock' | 'chart';
 const ICONS: Record<IconName, string> = {
+  bulb: 'M50 8 a28 28 0 0 0 -17 50 V70 H67 V58 A28 28 0 0 0 50 8 Z M38 80 H62 M42 90 H58 M44 70 V50 L50 44 L56 50 V70',
   calendar: 'M12 20 H88 V88 H12 Z M12 38 H88 M30 10 V28 M70 10 V28 M26 52 H36 M46 52 H56 M66 52 H76 M26 70 H36 M46 70 H56',
   clock: 'M10 50 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 M50 24 V50 L66 62',
   hourglass: 'M24 8 H76 M24 92 H76 M30 8 C30 36 50 40 50 50 C50 60 30 64 30 92 M70 8 C70 36 50 40 50 50 C50 60 70 64 70 92',

@@ -18,6 +18,7 @@ import {TwoMillionaires, TWO_MIL_FRAMES} from './TwoMillionaires';
 import {FirstTenK, FIRST_10K_FRAMES} from './FirstTenK';
 import {FirstTenKVertical, FIRST_10K_V_FRAMES} from './FirstTenKVertical';
 import {CandyKid, CANDY_FRAMES} from './CandyKid';
+import {Inventor, INVENTOR_FRAMES} from './Inventor';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -43,6 +44,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ThirdBuyerMusicReady" component={ThirdBuyer} defaultProps={{music: 'none' as const}} durationInFrames={THIRD_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecome" component={WhoTheyBecome} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecomeMusicReady" component={WhoTheyBecome} defaultProps={{music: 'none' as const}} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="InventorEdgy" component={Inventor} defaultProps={{take: 'edgy' as const}} durationInFrames={INVENTOR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="InventorClean" component={Inventor} defaultProps={{take: 'clean' as const}} durationInFrames={INVENTOR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="InventorEdgyWide" component={Inventor} defaultProps={{take: 'edgy' as const, wide: true}} durationInFrames={INVENTOR_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="InventorCleanWide" component={Inventor} defaultProps={{take: 'clean' as const, wide: true}} durationInFrames={INVENTOR_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="CandyKid" component={CandyKid} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CandyKidFastHook" component={CandyKid} defaultProps={{fastHook: true}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CandyKidNoGrid" component={CandyKid} defaultProps={{grid: false}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
