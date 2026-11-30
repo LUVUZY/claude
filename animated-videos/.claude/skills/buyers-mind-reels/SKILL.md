@@ -74,7 +74,8 @@ That keeps everything between ~7% and **~65% of the screen height**: the owner f
 TikTok caption/title text, so nothing goes lower than that (check every frame). If something sits too low, **move it up; never fade it out or remove it** (owner's explicit note). Bigger type than wide: pills 30–38 px,
 stats 120–150 px, final line ~118 px on two lines. Example: `src/FirstTenKVertical.tsx`.
 **Background grid:** `Camera grid` draws a cryothum-style dot grid in world space (moves with the camera);
-`Backdrop dots` is the faint screen-fixed one. Offer the owner both when comparing.
+`Backdrop dots` is the faint screen-fixed one. **Owner preference (Nov 30): no grid.** Use `grid={false}` and
+`Backdrop dots={false}` by default. Deliver a vertical and a horizontal (1920×1080) cut of each video, as downloadable files.
 
 **Music for V2:** the owner's second clip (an instrumental, ~62 BPM, beat ≈ 0.97 s; the clip was filmed IRL and is
 only used for its audio; its name doesn't matter). Saved outside git at `scratchpad/song/song2.wav`. Loud for the
