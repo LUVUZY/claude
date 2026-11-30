@@ -251,13 +251,14 @@ const CAM_WIDE = CAM.map((k) => ({...k, y: k.y - 75, z: 1 + (k.z - 1) * 0.35}));
 const CAM_FAST = [{t: 0, x: 0, y: 40, z: 1.1}, {t: 1.3, x: 0, y: -60, z: 1.0}, ...CAM.filter((k) => k.t >= 3.9)];
 const CUES = CUES_LAYOUT.map((c) => ({...c, t: toVoice(c.t)}));
 
-export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean; fastHook?: boolean; wide?: boolean}> = ({music = 'song', grid = true, fastHook = false, wide = false}) => {
+export const CandyKid: React.FC<{music?: 'song' | 'loud' | 'none'; grid?: boolean; fastHook?: boolean; wide?: boolean}> = ({music = 'song', grid = true, fastHook = false, wide = false}) => {
   const s = useSec();
   const end = fadeOut(s, 53.6, 0.9);
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Audio src={staticFile('vo13/voiceover.wav')} />
       {music === 'song' && <Audio src={staticFile('music/song-bed-13.wav')} volume={0.5} />}
+      {music === 'loud' && <Audio src={staticFile('music/song-bed-13-loud.wav')} volume={0.55} />}
       {CUES.map((c, i) => (
         <Sequence key={i} from={fr(c.t)} layout="none">
           <Audio src={staticFile(c.src)} volume={c.vol ?? 1} />

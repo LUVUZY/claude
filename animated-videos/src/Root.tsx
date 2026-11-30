@@ -47,6 +47,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CandyKidFastHook" component={CandyKid} defaultProps={{fastHook: true}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CandyKidNoGrid" component={CandyKid} defaultProps={{grid: false}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CandyKidWide" component={CandyKid} defaultProps={{grid: false, wide: true}} durationInFrames={CANDY_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CandyKidLoud" component={CandyKid} defaultProps={{grid: false, music: 'loud' as const}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CandyKidWideLoud" component={CandyKid} defaultProps={{grid: false, wide: true, music: 'loud' as const}} durationInFrames={CANDY_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CandyKidNoSong" component={CandyKid} defaultProps={{grid: false, music: 'none' as const}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CandyKidWideNoSong" component={CandyKid} defaultProps={{grid: false, wide: true, music: 'none' as const}} durationInFrames={CANDY_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="CandyKidMusicReady" component={CandyKid} defaultProps={{music: 'none' as const}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="FirstTenKVerticalGrid" component={FirstTenKVertical} defaultProps={{grid: true}} durationInFrames={FIRST_10K_V_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="FirstTenKVerticalPlain" component={FirstTenKVertical} defaultProps={{grid: false}} durationInFrames={FIRST_10K_V_FRAMES} fps={30} width={1080} height={1920} />
