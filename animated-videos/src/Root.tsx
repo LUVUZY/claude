@@ -44,6 +44,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WhoTheyBecome" component={WhoTheyBecome} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecomeMusicReady" component={WhoTheyBecome} defaultProps={{music: 'none' as const}} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="CandyKid" component={CandyKid} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CandyKidFastHook" component={CandyKid} defaultProps={{fastHook: true}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CandyKidMusicReady" component={CandyKid} defaultProps={{music: 'none' as const}} durationInFrames={CANDY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="FirstTenKVerticalGrid" component={FirstTenKVertical} defaultProps={{grid: true}} durationInFrames={FIRST_10K_V_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="FirstTenKVerticalPlain" component={FirstTenKVertical} defaultProps={{grid: false}} durationInFrames={FIRST_10K_V_FRAMES} fps={30} width={1080} height={1920} />

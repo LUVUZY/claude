@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile} from 'remotion';
-import {Backdrop, Bars, Bubble, C, Camera, Caption, Cross, DotField, Dust, FONT, GLOW, Ground, Icon, Pawn, Pill, Spot, clamp, fade, fadeOut, fr, pop, useSec} from './LineKit';
+import {Backdrop, Bars, Bubble, C, Camera, Caption, Cross, DotField, Dust, FONT, GLOW, Ground, Icon, Pawn, Pill, Spot, Stat, clamp, fade, fadeOut, fr, pop, useSec} from './LineKit';
 
 // V2 style, built VERTICAL (1080x1920) for TikTok / Reels. Script: public/vo13/script.txt.
 // Source: Levine & Rubinstein (2017), "Smart and Illicit: Who Becomes an Entrepreneur and Do They Earn More?",
@@ -39,10 +39,10 @@ const Coin: React.FC<{x: number; y: number; op?: number; size?: number}> = ({x, 
   <div style={{position: 'absolute', left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: size, border: `4px solid ${C.line}`, opacity: op, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 800, fontSize: size * 0.5, color: '#EDEDED', filter: GLOW}}>$</div>
 );
 
-const World: React.FC = () => {
+const World: React.FC<{fast?: boolean}> = ({fast = false}) => {
   const s = toLayout(useSec());
   // A: each kid rides a bar of their money
-  const rise = interpolate(s, [1.7, 3.9], [0, 1], {...clamp, easing: (t: number) => 1 - (1 - t) ** 3});
+  const rise = interpolate(s, fast ? [0.05, 2.4] : [1.7, 3.9], [0, 1], {...clamp, easing: (t: number) => 1 - (1 - t) ** 3});
   const candyBar = 640 * rise;
   const snitchBar = 80 * rise;
 
@@ -51,20 +51,21 @@ const World: React.FC = () => {
       <Dust x0={-700} x1={700} y0={-1200} y1={18000} n={280} />
 
       {/* A — hook (0,0): payoff first */}
-      <Ground y={420} x0={-600} x1={600} s={s} at={0} />
+      <Ground y={420} x0={-600} x1={600} s={s} at={fast ? -1 : 0} />
       <div style={{position: 'absolute', left: -300, top: 420 - candyBar, width: 200, height: candyBar, borderRadius: '10px 10px 0 0', background: 'linear-gradient(180deg, #FFFFFF, #BDBDBD)', filter: 'drop-shadow(0 0 22px rgba(255,255,255,0.35))'}} />
       <div style={{position: 'absolute', left: 100, top: 420 - snitchBar, width: 200, height: snitchBar, borderRadius: '8px 8px 0 0', background: '#5A5A5A'}} />
-      <Pawn x={-200} y={420 - candyBar} h={210} look="hero" op={fade(s, 0.1)} bob={rise > 0 && rise < 1 ? 0 : Math.abs(Math.sin(s * 5)) * 6} />
-      <CandyBox x={-60} y={420 - candyBar - 20} s={s} at={0.5} />
-      <Pawn x={200} y={420 - snitchBar} h={210} look="line" op={fade(s, 0.4)} />
+      <Pawn x={-200} y={420 - candyBar} h={210} look="hero" op={fast ? 1 : fade(s, 0.1)} bob={rise > 0 && rise < 1 ? 0 : Math.abs(Math.sin(s * 5)) * 6} />
+      <CandyBox x={-60} y={420 - candyBar - 20} s={s} at={fast ? -1 : 0.5} />
+      <Pawn x={200} y={420 - snitchBar} h={210} look="line" op={fast ? 1 : fade(s, 0.4)} />
       <Bubble x={250} y={420 - snitchBar - 300} text="I'M TELLING!" size={34} s={s} at={3.0} />
-      {s > 2.0 && Array.from({length: 6}, (_, i) => {
-        const life = ((s - 2.0) * 0.9 + i / 6) % 1;
-        return <Coin key={i} x={-330 + (i % 3) * 130 + Math.sin(i * 2) * 20} y={420 - candyBar - 120 - life * 260} op={Math.sin(life * Math.PI)} size={40} />;
+      {s > (fast ? 0.15 : 2.0) && Array.from({length: 6}, (_, i) => {
+        const life = ((s - (fast ? 0.15 : 2.0)) * 0.9 + i / 6) % 1;
+        return <Coin key={i} x={(fast ? -380 + (i % 3) * 100 : -330 + (i % 3) * 130) + Math.sin(i * 2) * 20} y={420 - candyBar - 120 - life * 260} op={Math.sin(life * Math.PI)} size={40} />;
       })}
       <Caption x={-200} y={445} text="SOLD CANDY" s={s} at={0.6} size={28} />
       <Caption x={200} y={445} text="SNITCHED" s={s} at={3.1} size={28} />
-      <Pill x={200} y={-330} text="MUCH RICHER" size={36} look="solid" s={s} at={1.9} />
+      <Pill x={200} y={fast ? -230 : -330} text="MUCH RICHER" size={36} look="solid" s={s} at={fast ? 1.5 : 1.9} />
+      {fast && <Stat x={440} y={-430} value={'$' + Math.round(rise ** 2 * 1000000).toLocaleString('en-US')} caption="CANDY MONEY" size={72} s={s} at={-1} align="right" />}
 
       {/* B — what most people think (0,2400) */}
       <Pill x={0} y={1930} text="RULE FOLLOWERS WIN?" size={38} s={s} at={4.6} />
@@ -244,9 +245,11 @@ const CUES_LAYOUT: Cue[] = [
 ];
 
 const CAM = CAM_LAYOUT.map((k) => ({...k, t: toVoice(k.t)}));
+// faster hook: already pulling back on the first word
+const CAM_FAST = [{t: 0, x: 0, y: 40, z: 1.1}, {t: 1.3, x: 0, y: -60, z: 1.0}, ...CAM.filter((k) => k.t >= 3.9)];
 const CUES = CUES_LAYOUT.map((c) => ({...c, t: toVoice(c.t)}));
 
-export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean}> = ({music = 'song', grid = true}) => {
+export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean; fastHook?: boolean}> = ({music = 'song', grid = true, fastHook = false}) => {
   const s = useSec();
   const end = fadeOut(s, 53.6, 0.9);
   return (
@@ -260,8 +263,8 @@ export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean}> = ({m
       ))}
       <AbsoluteFill style={{opacity: end}}>
         <Backdrop dots={false} />
-        <Camera keys={CAM} cy={0.38} fit={0.92} grid={grid}>
-          <World />
+        <Camera keys={fastHook ? CAM_FAST : CAM} cy={0.38} fit={0.92} grid={grid}>
+          <World fast={fastHook} />
         </Camera>
       </AbsoluteFill>
     </AbsoluteFill>
