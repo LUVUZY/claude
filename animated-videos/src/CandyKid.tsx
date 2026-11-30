@@ -245,11 +245,13 @@ const CUES_LAYOUT: Cue[] = [
 ];
 
 const CAM = CAM_LAYOUT.map((k) => ({...k, t: toVoice(k.t)}));
+// horizontal: same moves, centred on each scene's middle, gentler push-ins so nothing is cropped top/bottom
+const CAM_WIDE = CAM.map((k) => ({...k, y: k.y - 75, z: 1 + (k.z - 1) * 0.35}));
 // faster hook: already pulling back on the first word
 const CAM_FAST = [{t: 0, x: 0, y: 40, z: 1.1}, {t: 1.3, x: 0, y: -60, z: 1.0}, ...CAM.filter((k) => k.t >= 3.9)];
 const CUES = CUES_LAYOUT.map((c) => ({...c, t: toVoice(c.t)}));
 
-export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean; fastHook?: boolean}> = ({music = 'song', grid = true, fastHook = false}) => {
+export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean; fastHook?: boolean; wide?: boolean}> = ({music = 'song', grid = true, fastHook = false, wide = false}) => {
   const s = useSec();
   const end = fadeOut(s, 53.6, 0.9);
   return (
@@ -263,7 +265,7 @@ export const CandyKid: React.FC<{music?: 'song' | 'none'; grid?: boolean; fastHo
       ))}
       <AbsoluteFill style={{opacity: end}}>
         <Backdrop dots={false} />
-        <Camera keys={fastHook ? CAM_FAST : CAM} cy={0.38} fit={0.92} grid={grid}>
+        <Camera keys={wide ? CAM_WIDE : fastHook ? CAM_FAST : CAM} cy={wide ? 0.5 : 0.38} fit={wide ? 0.78 : 0.92} grid={grid}>
           <World fast={fastHook} />
         </Camera>
       </AbsoluteFill>
