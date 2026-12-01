@@ -73,6 +73,13 @@ bottom (camera glides down), content within x ±470 and y −670…+520 of the c
 That keeps everything between ~7% and **~65% of the screen height**: the owner flagged content sitting under the
 TikTok caption/title text, so nothing goes lower than that (check every frame). If something sits too low, **move it up; never fade it out or remove it** (owner's explicit note). Bigger type than wide: pills 30–38 px,
 stats 120–150 px, final line ~118 px on two lines. Example: `src/FirstTenKVertical.tsx`.
+**TikTok-optimized vertical (owner's preferred, Dec 2026):** bigger framing + a bold 2-line hook title for the first ~4 s.
+Safe band: **all content between 14% and 65% of the height**. The top ~13% is TikTok's "Following | For You" bar; the
+bottom ~35% is the caption/title. Hook title starts at y≈285 px. Settings that work: `Camera cy={0.415} fit={0.95}`, push-ins
+softened (`z = 1 + (z-1)*0.5`), side pans ×0.4. Lay scenes far enough apart that the previous scene leaves the frame fully.
+Check every render with `python3 scripts/safe_check.py <render.mp4>` (too high / too low / side edge must all be empty).
+Example: `src/Lottery.tsx` (`LotteryTikTok`).
+
 **Background grid:** `Camera grid` draws a cryothum-style dot grid in world space (moves with the camera);
 `Backdrop dots` is the faint screen-fixed one. **Owner preference (Nov 30): no grid.** Use `grid={false}` and
 `Backdrop dots={false}` by default. Deliver a vertical and a horizontal (1920×1080) cut of each video, as downloadable files.

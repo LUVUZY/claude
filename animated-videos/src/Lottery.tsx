@@ -84,9 +84,9 @@ const World: React.FC<{s: number}> = ({s}) => {
       <Stat x={0} y={7730} value={`+${(Math.round(interpolate(s, [27.4, 28.4], [0, 2.4], clamp) * 10) / 10).toFixed(1)}%`} caption="BANKRUPTCIES NEXT DOOR" size={120} s={s} at={27.3} />
 
       {/* E — spend on what they see (0,9800) */}
-      <Icon name="coin" x={-220} y={9300} size={150} s={s} at={31.6} label="WHAT THEY HAVE" />
-      <Cross x={-220} y={9300} size={170} s={s} at={32.4} />
-      <Icon name="eye" x={220} y={9300} size={150} s={s} at={33.6} label="WHAT THEY SEE" />
+      <Icon name="coin" x={-220} y={8880} size={150} s={s} at={31.6} label="WHAT THEY HAVE" />
+      <Cross x={-220} y={8880} size={170} s={s} at={32.4} />
+      <Icon name="eye" x={220} y={8880} size={150} s={s} at={33.6} label="WHAT THEY SEE" />
       <Ground y={10200} x0={-600} x1={600} s={s} at={34.8} />
       <Icon name="car" x={-230} y={10120} size={260} s={s} at={36.8} />
       <Caption x={-230} y={10225} text="NEIGHBOR" s={s} at={37.0} size={22} />
@@ -145,16 +145,16 @@ const CAM = [
   {t: 9.8, x: 0, y: 2420, z: 1.05},
   {t: 10.5, x: 0, y: 4480, z: 1.06}, // economists
   {t: 15.0, x: 0, y: 4500, z: 1.1},
-  {t: 15.7, x: 0, y: 4760, z: 1.0}, // lottery winners + next door
-  {t: 18.6, x: 0, y: 4770, z: 1.04},
+  {t: 15.7, x: 0, y: 4700, z: 1.0}, // lottery winners + next door
+  {t: 18.6, x: 0, y: 4710, z: 1.04},
   {t: 19.2, x: 0, y: 7120, z: 1.0}, // prize grows, neighbors go bankrupt
   {t: 22.4, x: 0, y: 7140, z: 1.04},
   {t: 23.1, x: 0, y: 7420, z: 1.02}, // +2.4%
   {t: 29.0, x: 0, y: 7440, z: 1.06},
-  {t: 29.7, x: 0, y: 9420, z: 1.08}, // have vs see
-  {t: 34.5, x: 0, y: 9440, z: 1.1},
-  {t: 35.2, x: 0, y: 9880, z: 1.0}, // borrowed, bigger cars
-  {t: 40.0, x: 0, y: 9900, z: 1.05},
+  {t: 29.7, x: 0, y: 9020, z: 1.08}, // have vs see
+  {t: 34.5, x: 0, y: 9040, z: 1.1},
+  {t: 35.2, x: 0, y: 10000, z: 1.0}, // borrowed, bigger cars
+  {t: 40.0, x: 0, y: 10010, z: 1.05},
   {t: 40.7, x: 0, y: 12160, z: 1.0}, // why people buy
   {t: 47.0, x: 0, y: 12180, z: 1.05},
   {t: 47.7, x: 0, y: 14860, z: 1.06}, // a choice
@@ -179,7 +179,7 @@ const CUES: Cue[] = [
 const HookTitle: React.FC<{t: number}> = ({t}) => {
   const p = pop(t, 0.05);
   return (
-    <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 56, lineHeight: 1.08, color: '#FFFFFF', opacity: Math.min(1, p * 1.5) * fadeOut(t, 4.15, 0.3), scale: `${0.94 + 0.06 * p}`, filter: 'drop-shadow(0 0 22px rgba(255,255,255,0.35)) drop-shadow(0 4px 0 rgba(0,0,0,0.9))'}}>
+    <div style={{position: 'absolute', left: 30, right: 30, top: 285, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 54, lineHeight: 1.08, color: '#FFFFFF', opacity: Math.min(1, p * 1.5) * fadeOut(t, 4.15, 0.3), scale: `${0.94 + 0.06 * p}`, filter: 'drop-shadow(0 0 22px rgba(255,255,255,0.35)) drop-shadow(0 4px 0 rgba(0,0,0,0.9))'}}>
       YOUR NEIGHBOR WINS THE LOTTERY
       <br />
       <span style={{display: 'inline-block', marginTop: 10, background: '#F4F4F4', color: '#000', padding: '4px 18px', borderRadius: 10}}>YOU GO BANKRUPT</span>
@@ -191,7 +191,8 @@ export const Lottery: React.FC<{music?: 'loud' | 'none'; wide?: boolean; tiktok?
   const s = useSec();
   let cam = CAM;
   if (wide) cam = cam.map((k) => ({...k, y: k.y - 75, z: 1 + (k.z - 1) * 0.35}));
-  else if (tiktok) cam = cam.map((k, i) => (i < 4 ? {...k, x: k.x * 0.4, y: k.y - 60} : {...k, x: k.x * 0.4}));
+  // TikTok safe band: 14%..65% of the height (below the For You bar, above the caption). Gentler push-ins.
+  else if (tiktok) cam = cam.map((k, i) => ({...k, x: k.x * 0.4, y: k.y + (i < 4 ? -110 : 0), z: 1 + (k.z - 1) * 0.5}));
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Audio src={staticFile('vo16/voiceover.wav')} />
@@ -203,7 +204,7 @@ export const Lottery: React.FC<{music?: 'loud' | 'none'; wide?: boolean; tiktok?
       ))}
       <AbsoluteFill style={{opacity: fadeOut(s, 56.1, 0.9)}}>
         <Backdrop dots={false} />
-        <Camera keys={cam} cy={wide ? 0.5 : tiktok ? 0.375 : 0.38} fit={wide ? 0.78 : tiktok ? 1.08 : 0.92} grid={false}>
+        <Camera keys={cam} cy={wide ? 0.5 : tiktok ? 0.415 : 0.38} fit={wide ? 0.78 : tiktok ? 0.95 : 0.92} grid={false}>
           <World s={s} />
         </Camera>
         {tiktok && !wide && <HookTitle t={s} />}
