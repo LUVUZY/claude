@@ -285,8 +285,11 @@ export const Rows: React.FC<{x: number; y: number; w?: number; title?: string; r
 
 // ---------- line icons ----------
 // Each icon is drawn on with its stroke (draw = 0..1), then glows. Size is the box edge in px.
-type IconName = 'bulb' | 'calendar' | 'clock' | 'hourglass' | 'gift' | 'school' | 'building' | 'doc' | 'cert' | 'briefcase' | 'globe' | 'bell' | 'shield' | 'bank' | 'phone' | 'search' | 'door' | 'question' | 'arrow' | 'network' | 'cart' | 'box' | 'tag' | 'coin' | 'eye' | 'chat' | 'star' | 'lock' | 'chart';
+type IconName = 'house' | 'car' | 'ticket' | 'bulb' | 'calendar' | 'clock' | 'hourglass' | 'gift' | 'school' | 'building' | 'doc' | 'cert' | 'briefcase' | 'globe' | 'bell' | 'shield' | 'bank' | 'phone' | 'search' | 'door' | 'question' | 'arrow' | 'network' | 'cart' | 'box' | 'tag' | 'coin' | 'eye' | 'chat' | 'star' | 'lock' | 'chart';
 const ICONS: Record<IconName, string> = {
+  house: 'M10 48 L50 14 L90 48 M20 40 V90 H80 V40 M42 90 V66 H58 V90 M28 52 H40 V62 H28 Z M60 52 H72 V62 H60 Z',
+  car: 'M8 66 V52 L20 38 H66 L80 52 H92 V66 Z M28 38 L22 52 H78 M48 38 V52 M18 66 a9 9 0 1 0 18 0 M64 66 a9 9 0 1 0 18 0',
+  ticket: 'M8 28 H92 V42 a8 8 0 0 0 0 16 V72 H8 V58 a8 8 0 0 0 0 -16 Z M66 28 V72 M22 42 H54 M22 52 H48 M22 62 H54',
   bulb: 'M50 8 a28 28 0 0 0 -17 50 V70 H67 V58 A28 28 0 0 0 50 8 Z M38 80 H62 M42 90 H58 M44 70 V50 L50 44 L56 50 V70',
   calendar: 'M12 20 H88 V88 H12 Z M12 38 H88 M30 10 V28 M70 10 V28 M26 52 H36 M46 52 H56 M66 52 H76 M26 70 H36 M46 70 H56',
   clock: 'M10 50 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 M50 24 V50 L66 62',
