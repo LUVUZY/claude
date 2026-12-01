@@ -82,11 +82,11 @@ const World: React.FC<{s: number}> = ({s}) => {
       <Ground y={12550} x0={-600} x1={600} s={s} at={36.6} />
       <Pawn x={-260} y={12550} h={220} look="hero" op={fade(s, 36.7)} />
       <Paper x={-120} y={12450} grade="C" s={s} at={36.8} w={80} />
-      <Icon name="tag" x={-40} y={12160} size={110} s={s} at={37.9} label="SELL" />
-      <Icon name="star" x={170} y={12160} size={110} s={s} at={38.3} label="TAKE RISKS" />
-      <Icon name="chat" x={375} y={12160} size={110} s={s} at={39.0} label="CUSTOMERS" />
-      <Icon name="doc" x={170} y={12440} size={100} s={s} at={40.6} dim label="REPORT CARD" />
-      <Cross x={170} y={12440} size={120} s={s} at={41.6} />
+      <Icon name="tag" x={-30} y={12130} size={110} s={s} at={37.9} label="SELL" />
+      <Icon name="star" x={140} y={12330} size={110} s={s} at={38.3} label="TAKE RISKS" />
+      <Icon name="chat" x={310} y={12130} size={110} s={s} at={39.0} label="CUSTOMERS" />
+      <Icon name="doc" x={350} y={12420} size={90} s={s} at={40.6} dim label="REPORT CARD" />
+      <Cross x={350} y={12420} size={110} s={s} at={41.6} />
 
       {/* G — grades still matter (0,14800) */}
       <Icon name="door" x={-200} y={14750} size={190} s={s} at={42.9} label="GRADES OPEN DOORS" />
