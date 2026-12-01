@@ -20,6 +20,7 @@ import {FirstTenKVertical, FIRST_10K_V_FRAMES} from './FirstTenKVertical';
 import {CandyKid, CANDY_FRAMES} from './CandyKid';
 import {Inventor, INVENTOR_FRAMES} from './Inventor';
 import {Lottery, LOTTERY_FRAMES} from './Lottery';
+import {Looks, LOOKS_FRAMES} from './Looks';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -45,6 +46,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ThirdBuyerMusicReady" component={ThirdBuyer} defaultProps={{music: 'none' as const}} durationInFrames={THIRD_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecome" component={WhoTheyBecome} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecomeMusicReady" component={WhoTheyBecome} defaultProps={{music: 'none' as const}} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="LooksTikTok" component={Looks} durationInFrames={LOOKS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LooksTikTokNoSong" component={Looks} defaultProps={{music: 'none' as const}} durationInFrames={LOOKS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LooksWide" component={Looks} defaultProps={{wide: true}} durationInFrames={LOOKS_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="LooksWideNoSong" component={Looks} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={LOOKS_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LotteryTikTok" component={Lottery} defaultProps={{tiktok: true}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LotteryTikTokNoSong" component={Lottery} defaultProps={{tiktok: true, music: 'none' as const}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LotteryWideNoSong" component={Lottery} defaultProps={{wide: true, tiktok: false, music: 'none' as const}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1920} height={1080} />
