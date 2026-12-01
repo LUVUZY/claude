@@ -46,6 +46,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WhoTheyBecome" component={WhoTheyBecome} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecomeMusicReady" component={WhoTheyBecome} defaultProps={{music: 'none' as const}} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LotteryTikTok" component={Lottery} defaultProps={{tiktok: true}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LotteryTikTokNoSong" component={Lottery} defaultProps={{tiktok: true, music: 'none' as const}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LotteryWideNoSong" component={Lottery} defaultProps={{wide: true, tiktok: false, music: 'none' as const}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LotteryWide" component={Lottery} defaultProps={{wide: true, tiktok: false}} durationInFrames={LOTTERY_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="InventorEdgy" component={Inventor} defaultProps={{take: 'edgy' as const}} durationInFrames={INVENTOR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="InventorTikTok" component={Inventor} defaultProps={{take: 'edgy' as const, tiktok: true}} durationInFrames={INVENTOR_FRAMES} fps={30} width={1080} height={1920} />
