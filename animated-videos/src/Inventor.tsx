@@ -52,7 +52,7 @@ const World: React.FC<{s: number}> = ({s}) => {
       <Pawn x={230} y={420} h={210} look="line" op={1} />
       <Paper x={390} y={250} grade="A+" good s={s} at={4.4} />
       <Icon name="bulb" x={-220} y={-60} size={150} s={s} at={3.0} />
-      <Pill x={-220} y={-200} text="INVENTOR" size={34} look="solid" s={s} at={3.1} />
+      <Pill x={-220} y={70} text="INVENTOR" size={30} look="solid" s={s} at={3.1} />
       <Pill x={230} y={40} text="GENIUS" size={32} s={s} at={4.5} />
       <Caption x={-220} y={445} text="RICH KID" s={s} at={0.2} size={26} />
       <Caption x={230} y={445} text="FRONT ROW" s={s} at={5.6} size={26} />
