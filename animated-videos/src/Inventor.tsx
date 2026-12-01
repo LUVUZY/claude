@@ -93,12 +93,12 @@ const World: React.FC<{s: number}> = ({s}) => {
       <div style={{position: 'absolute', left: 0, top: 7450, translate: '-50% -50%', fontFamily: FONT, fontWeight: 800, fontSize: 110, color: '#EDEDED', opacity: fade(s, 21.2)}}>=</div>
 
       {/* E — 10x (0,9800) */}
-      <Pill x={0} y={9200} text="RICHEST 1% VS BELOW THE MIDDLE" size={28} s={s} at={24.9} />
+      <Pill x={0} y={9180} text="RICHEST 1% VS BELOW THE MIDDLE" size={28} s={s} at={24.9} />
       <Bars x={-300} y={10150} max={10} h={620} w={190} gap={230} s={s} at={25.6} items={[
         {label: 'BELOW THE MIDDLE', value: 1, text: () => '1×'},
         {label: 'RICHEST 1%', value: 10, text: (v) => `${Math.max(1, Math.round(v))}×`},
       ]} />
-      <Caption x={0} y={10240} text="LIKELIHOOD OF INVENTING" s={s} at={27.2} size={22} />
+      <Caption x={0} y={9260} text="LIKELIHOOD OF INVENTING" s={s} at={27.2} size={22} />
 
       {/* F — you can't become what you've never seen (0,12300) */}
       <Icon name="eye" x={0} y={11760} size={170} s={s} at={30.8} />
@@ -123,11 +123,11 @@ const World: React.FC<{s: number}> = ({s}) => {
 
       {/* H — go find the builders (0,17200) */}
       <Ground y={17450} x0={-600} x1={600} s={s} at={43.6} />
-      <Pawn x={-380 + find * 330} y={17450} h={190} look="hero" op={fade(s, 43.7)} bob={find > 0 && find < 1 ? Math.abs(Math.sin(s * 9)) * 7 : 0} />
-      <Caption x={-380} y={17475} text="NOBODY BUILDS" s={s} at={44.2} size={22} dim={s > 46.2} />
+      <Pawn x={-320 + find * 270} y={17450} h={190} look="hero" op={fade(s, 43.7)} bob={find > 0 && find < 1 ? Math.abs(Math.sin(s * 9)) * 7 : 0} />
+      <Caption x={-300} y={17475} text="NOBODY BUILDS" s={s} at={44.2} size={22} dim={s > 46.2} />
       <Crowd x={100} y={17450} n={3} gap={130} h={170} s={s} at={46.4} ghost={false} idle={3} />
       {[100, 230, 360].map((x, i) => <Icon key={x} name={(['briefcase', 'chart', 'bulb'] as const)[i]} x={x} y={17200} size={70} s={s} at={46.7 + i * 0.1} />)}
-      <div style={{position: 'absolute', left: 0, top: 16800, translate: '-50% -50%', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 800, fontSize: 92, lineHeight: 1.08, letterSpacing: '0.03em', color: '#F6F6F6', opacity: pop(s, 47.9), scale: `${0.92 + 0.08 * pop(s, 47.9)}`, filter: 'drop-shadow(0 0 26px rgba(255,255,255,0.45))'}}>
+      <div style={{position: 'absolute', left: 0, top: 16800, translate: '-50% -50%', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 800, fontSize: 78, lineHeight: 1.08, letterSpacing: '0.02em', color: '#F6F6F6', opacity: pop(s, 47.9), scale: `${0.92 + 0.08 * pop(s, 47.9)}`, filter: 'drop-shadow(0 0 26px rgba(255,255,255,0.45))'}}>
         TALENT WAS NEVER
         <br />
         THE MISSING PIECE.
@@ -158,8 +158,8 @@ const CAM_LAYOUT = [
   {t: 24.4, x: 110, y: 7230, z: 1.08},
   {t: 25.1, x: 0, y: 9720, z: 1.0}, // 10x
   {t: 29.4, x: 0, y: 9740, z: 1.05},
-  {t: 30.1, x: 0, y: 11900, z: 1.12}, // never seen
-  {t: 32.9, x: 0, y: 12000, z: 1.12},
+  {t: 30.1, x: 0, y: 11980, z: 1.1}, // never seen
+  {t: 32.9, x: 0, y: 12080, z: 1.1},
   {t: 33.6, x: 0, y: 12250, z: 1.0}, // around inventors
   {t: 37.4, x: 0, y: 12260, z: 1.05},
   {t: 38.1, x: -100, y: 14400, z: 1.1}, // money helps
@@ -185,12 +185,26 @@ const CUES_LAYOUT: Cue[] = [
   {t: 47.9, src: SFX('thud'), vol: 0.55},
 ];
 
-export const Inventor: React.FC<{take?: 'edgy' | 'clean'; music?: 'loud' | 'none'; wide?: boolean}> = ({take = 'edgy', music = 'loud', wide = false}) => {
+// TikTok-style hook title: big bold text in the top safe area for the first seconds
+const HookTitle: React.FC<{t: number; end: number}> = ({t, end}) => {
+  const p = pop(t, 0.05);
+  const o = Math.min(1, p * 1.5) * fadeOut(t, end, 0.4);
+  return (
+    <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 58, lineHeight: 1.08, letterSpacing: '0.01em', color: '#FFFFFF', opacity: o, scale: `${0.94 + 0.06 * p}`, filter: 'drop-shadow(0 0 22px rgba(255,255,255,0.35)) drop-shadow(0 4px 0 rgba(0,0,0,0.9))'}}>
+      THE RICH KID WHO FAILED MATH
+      <br />
+      <span style={{display: 'inline-block', marginTop: 10, background: '#F4F4F4', color: '#000', padding: '4px 18px', borderRadius: 10}}>BEATS THE BROKE GENIUS</span>
+    </div>
+  );
+};
+
+export const Inventor: React.FC<{take?: 'edgy' | 'clean'; music?: 'loud' | 'none'; wide?: boolean; tiktok?: boolean}> = ({take = 'edgy', music = 'loud', wide = false, tiktok = false}) => {
   const P = pairs(take);
   const t = useSec();
   const s = warp(t, P, 1); // layout time
   let cam = CAM_LAYOUT.map((k) => ({...k, t: warp(k.t, P, 0)}));
   if (wide) cam = cam.map((k) => ({...k, y: k.y - 75, z: 1 + (k.z - 1) * 0.35}));
+  if (tiktok) cam = cam.map((k, i) => (i < 6 ? {...k, x: k.x * 0.35, y: k.y - 50, z: Math.min(k.z, 1.06)} : {...k, x: k.x * 0.4}));
   const cues = CUES_LAYOUT.map((c) => ({...c, t: warp(c.t, P, 0)}));
   const n = take === 'clean' ? 15 : 14;
   const endAt = warp(52.6, P, 0);
@@ -205,9 +219,10 @@ export const Inventor: React.FC<{take?: 'edgy' | 'clean'; music?: 'loud' | 'none
       ))}
       <AbsoluteFill style={{opacity: fadeOut(t, endAt, 0.9)}}>
         <Backdrop dots={false} />
-        <Camera keys={cam} cy={wide ? 0.5 : 0.38} fit={wide ? 0.78 : 0.92} grid={false}>
+        <Camera keys={cam} cy={wide ? 0.5 : tiktok ? 0.375 : 0.38} fit={wide ? 0.78 : tiktok ? 1.08 : 0.92} grid={false}>
           <World s={s} />
         </Camera>
+        {tiktok && <HookTitle t={t} end={warp(5.9, P, 0)} />}
       </AbsoluteFill>
     </AbsoluteFill>
   );
