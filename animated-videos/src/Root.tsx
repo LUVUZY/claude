@@ -21,6 +21,8 @@ import {CandyKid, CANDY_FRAMES} from './CandyKid';
 import {Inventor, INVENTOR_FRAMES} from './Inventor';
 import {Lottery, LOTTERY_FRAMES} from './Lottery';
 import {Looks, LOOKS_FRAMES} from './Looks';
+import {Grades, GRADES_FRAMES} from './Grades';
+import {Bullied, BULLIED_FRAMES} from './Bullied';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -46,6 +48,14 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ThirdBuyerMusicReady" component={ThirdBuyer} defaultProps={{music: 'none' as const}} durationInFrames={THIRD_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecome" component={WhoTheyBecome} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecomeMusicReady" component={WhoTheyBecome} defaultProps={{music: 'none' as const}} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="GradesWideNoSong" component={Grades} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BulliedTikTok" component={Bullied} durationInFrames={BULLIED_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BulliedTikTokNoSong" component={Bullied} defaultProps={{music: 'none' as const}} durationInFrames={BULLIED_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BulliedWide" component={Bullied} defaultProps={{wide: true}} durationInFrames={BULLIED_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BulliedWideNoSong" component={Bullied} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BULLIED_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LooksTikTok" component={Looks} durationInFrames={LOOKS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LooksTikTokNoSong" component={Looks} defaultProps={{music: 'none' as const}} durationInFrames={LOOKS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LooksWide" component={Looks} defaultProps={{wide: true}} durationInFrames={LOOKS_FRAMES} fps={30} width={1920} height={1080} />
