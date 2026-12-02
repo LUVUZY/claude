@@ -54,7 +54,7 @@ const World: React.FC<{s: number}> = ({s}) => {
       <Bubble x={60} y={4420} text="SURPRISE REPAIR BILL" size={22} s={s} at={19.8} />
       <Puzzle x={300} y={4560} s={s} at={21.5} />
       <Caption x={300} y={4675} text="PUZZLE TEST" s={s} at={21.7} size={20} />
-      <Bars x={-260} y={5560} max={110} h={300} w={170} gap={180} s={s} at={22.4} items={[
+      <Bars x={-260} y={5920} max={110} h={300} w={170} gap={180} s={s} at={22.4} items={[
         {label: 'RICHER', value: 100, text: () => 'FINE'},
         {label: 'POORER', value: 72, text: () => 'DROPPED'},
       ]} />
@@ -112,8 +112,8 @@ const CAM = [
   {t: 11.6, x: 0, y: 2390, z: 1.04},
   {t: 12.3, x: 0, y: 4560, z: 1.0}, // the mall
   {t: 22.0, x: 0, y: 4580, z: 1.02},
-  {t: 22.7, x: 0, y: 5330, z: 1.0}, // scores
-  {t: 26.5, x: 0, y: 5340, z: 1.03},
+  {t: 22.7, x: 0, y: 5680, z: 1.0}, // scores
+  {t: 26.5, x: 0, y: 5690, z: 1.03},
   {t: 27.2, x: 0, y: 7190, z: 1.04}, // -13 IQ / all-nighter
   {t: 31.2, x: 0, y: 7200, z: 1.07},
   {t: 31.9, x: 0, y: 9700, z: 1.0}, // farmers
