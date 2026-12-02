@@ -25,6 +25,7 @@ import {Grades, GRADES_FRAMES} from './Grades';
 import {Bullied, BULLIED_FRAMES} from './Bullied';
 import {RichCandy, RICH_CANDY_FRAMES} from './RichCandy';
 import {BrokeIQ, BROKE_IQ_FRAMES} from './BrokeIQ';
+import {SchoolMoney, SCHOOL_MONEY_FRAMES} from './SchoolMoney';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -58,6 +59,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BrokeIQTikTokNoSong" component={BrokeIQ} defaultProps={{music: 'none' as const}} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BrokeIQWide" component={BrokeIQ} defaultProps={{wide: true}} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="BrokeIQWideNoSong" component={BrokeIQ} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="SchoolMoneyTikTok" component={SchoolMoney} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SchoolMoneyTikTokNoSong" component={SchoolMoney} defaultProps={{music: 'none' as const}} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SchoolMoneyWide" component={SchoolMoney} defaultProps={{wide: true}} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="SchoolMoneyWideNoSong" component={SchoolMoney} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
