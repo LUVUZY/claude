@@ -23,6 +23,8 @@ import {Lottery, LOTTERY_FRAMES} from './Lottery';
 import {Looks, LOOKS_FRAMES} from './Looks';
 import {Grades, GRADES_FRAMES} from './Grades';
 import {Bullied, BULLIED_FRAMES} from './Bullied';
+import {RichCandy, RICH_CANDY_FRAMES} from './RichCandy';
+import {BrokeIQ, BROKE_IQ_FRAMES} from './BrokeIQ';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -48,6 +50,14 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ThirdBuyerMusicReady" component={ThirdBuyer} defaultProps={{music: 'none' as const}} durationInFrames={THIRD_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecome" component={WhoTheyBecome} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WhoTheyBecomeMusicReady" component={WhoTheyBecome} defaultProps={{music: 'none' as const}} durationInFrames={WTB_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="RichCandyTikTok" component={RichCandy} durationInFrames={RICH_CANDY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RichCandyTikTokNoSong" component={RichCandy} defaultProps={{music: 'none' as const}} durationInFrames={RICH_CANDY_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RichCandyWide" component={RichCandy} defaultProps={{wide: true}} durationInFrames={RICH_CANDY_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="RichCandyWideNoSong" component={RichCandy} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={RICH_CANDY_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BrokeIQTikTok" component={BrokeIQ} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BrokeIQTikTokNoSong" component={BrokeIQ} defaultProps={{music: 'none' as const}} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BrokeIQWide" component={BrokeIQ} defaultProps={{wide: true}} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BrokeIQWideNoSong" component={BrokeIQ} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BROKE_IQ_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
