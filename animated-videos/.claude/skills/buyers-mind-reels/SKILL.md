@@ -228,3 +228,8 @@ The script also lists every still stretch ≥ 1.5 s, fix each one.
 - [ ] Arms look natural; no identical motion on two figures.
 - [ ] Near-black background, spotlights, bloom.
 - [ ] Pacing: continuous voice, no dead gaps between lines.
+
+## TikTok data (scraped 2026-12-02, public embed)
+- @thebuyersmind: 61 followers, 2,149 likes, 33 videos. Last 10 videos got 166–1,272 views. Best: Candy Kid 1,272; Grades 1,041. Worst: Less Time 166 (seller/B2B topic).
+- @cryothum: 112.3K followers, 3.9M likes, 40 videos, posts 1/day, every recent video horizontal 1024x576. Floor ~23K views; hits 340K–415K ("only shortcut to rich", "school called it cheating, business calls it a strategy", "your brain doesn't waste years on a goal it thinks is impossible").
+- Lessons: "school vs real-world money" wins on both accounts; cryothum hooks are 2nd-person identity statements about YOU, ours lead with "a study proved"; seller/B2B topics flop on the main feed; post 1/day, not 4 in a day; vertical did not clearly beat horizontal.
