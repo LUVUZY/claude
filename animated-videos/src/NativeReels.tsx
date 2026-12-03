@@ -22,7 +22,7 @@ const Outro: React.FC<{s: number; from: number; lines: Line[]; kitAt: number; ki
   const fg = kit === 'fix' ? P.ink : '#FFFFFF';
   return (
     <>
-      <div style={{position: 'absolute', inset: 0, background: dark ? 'rgba(8,8,10,0.86)' : 'rgba(242,238,228,0.92)', opacity: lin(s, from, from + 0.35)}} />
+      <div style={{position: 'absolute', top: 0, bottom: 0, left: -500, right: -500, background: dark ? 'rgba(8,8,10,0.86)' : 'rgba(242,238,228,0.92)', opacity: lin(s, from, from + 0.35)}} />
       {s < kitAt && (
         <div style={{position: 'absolute', left: 50, right: 50, top: 520, textAlign: 'center', opacity: gone(s, kitAt - 0.15)}}>
           {lines.map((l, i) => {
@@ -54,7 +54,7 @@ const Outro: React.FC<{s: number; from: number; lines: Line[]; kitAt: number; ki
   );
 };
 
-const HookSticker: React.FC<{s: number; text: string; until: number; y?: number; dark?: boolean}> = ({s, text, until, y = 300, dark}) =>
+const HookSticker: React.FC<{s: number; text: string; until: number; y?: number; dark?: boolean}> = ({s, text, until, y = 345, dark}) =>
   s < until + 0.3 ? (
     <div style={{position: 'absolute', left: 540, top: y, translate: '-50% -50%', scale: `${snap(s, 0, 10)}`, opacity: gone(s, until), rotate: '-3deg', background: P.yellow, border: `6px solid ${P.ink}`, borderRadius: 16, boxShadow: `10px 10px 0 ${dark ? '#000' : P.ink}`, padding: '14px 28px', fontFamily: SANS, fontWeight: 900, fontSize: 46, lineHeight: 1.05, color: P.ink, textAlign: 'center', whiteSpace: 'pre', zIndex: 5}}>
       {text}
@@ -103,7 +103,7 @@ const SearchWorld: React.FC<{s: number}> = ({s}) => {
   const shake = shakeAt(s, [seg.S3.t + seg.S3.d, tapAt + 0.4], 12);
   return (
     <div style={{position: 'absolute', inset: 0, background: '#F7F6F2', translate: `${shake}px 0`}}>
-      <HookSticker s={s} text={"YOUR CUSTOMER'S\nSEARCH HISTORY"} until={2.6} y={300} />
+      <HookSticker s={s} text={"YOUR CUSTOMER'S\nSEARCH HISTORY"} until={2.6} y={345} />
       {/* search bar */}
       <div style={{position: 'absolute', left: 60, right: 60, top: 420, height: 112, borderRadius: 56, background: '#FFFFFF', border: `5px solid ${P.ink}`, boxShadow: `10px 10px 0 ${P.ink}`, display: 'flex', alignItems: 'center', paddingLeft: 36, gap: 22}}>
         <svg width={44} height={44} viewBox="0 0 44 44"><circle cx={18} cy={18} r={13} fill="none" stroke={P.ink} strokeWidth={5} /><path d="M28 28 L40 40" stroke={P.ink} strokeWidth={6} strokeLinecap="round" /></svg>
@@ -212,7 +212,7 @@ const CommentWorld: React.FC<{s: number}> = ({s}) => {
           );
         })}
       </div>
-      <HookSticker s={s} text={'THE COMMENTS UNDER\nYOUR PRODUCT'} until={3.0} y={300} dark />
+      <HookSticker s={s} text={'THE COMMENTS UNDER\nYOUR PRODUCT'} until={3.0} y={345} dark />
       <Outro s={s} from={10.1} dark kit="fix" kitAt={15.3} linkAt={17.12}
         lines={[{at: 10.18, text: 'Every comment'}, {at: 10.8, text: 'is a buyer telling you'}, {at: 11.6, text: "why they didn't buy.", mark: P.red}, {at: 13.9, text: 'Or learn from them.', mark: P.yellow}]} />
       {/* delete swipe hint during "you can delete them" */}
@@ -257,7 +257,7 @@ const DMWorld: React.FC<{s: number}> = ({s}) => {
     <div style={{position: 'absolute', inset: 0, background: '#EEF0F5', translate: `${shake}px 0`}}>
       <div style={{position: 'absolute', inset: 0, translate: `0 ${close * 1400}px`, opacity: 1 - close}}>
         {/* header */}
-        <div style={{position: 'absolute', left: 0, right: 0, top: 150, height: 120, display: 'flex', alignItems: 'center', gap: 20, paddingLeft: 60, borderBottom: '3px solid #D6D9E2'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 275, height: 120, display: 'flex', alignItems: 'center', gap: 20, paddingLeft: 60, borderBottom: '3px solid #D6D9E2'}}>
           <div style={{width: 76, height: 76, borderRadius: 38, background: P.yellow, border: `5px solid ${P.ink}`}} />
           <div style={{fontFamily: SANS}}>
             <div style={{fontWeight: 900, fontSize: 36, color: P.ink}}>yourstore</div>
@@ -265,15 +265,15 @@ const DMWorld: React.FC<{s: number}> = ({s}) => {
           </div>
         </div>
         {/* shared product */}
-        <div style={{position: 'absolute', right: 60, top: 330, width: 520, borderRadius: 30, background: '#fff', border: '4px solid #D6D9E2', overflow: 'hidden'}}>
+        <div style={{position: 'absolute', right: 60, top: 430, width: 520, borderRadius: 30, background: '#fff', border: '4px solid #D6D9E2', overflow: 'hidden'}}>
           <div style={{height: 220, background: '#EDE8DC', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
             <div style={{width: 120, height: 120, borderRadius: 18, background: P.yellow, border: `6px solid ${P.ink}`, boxShadow: `8px 8px 0 ${P.ink}`}} />
           </div>
           <div style={{padding: '14px 22px', fontFamily: SANS, fontWeight: 800, fontSize: 30, color: P.ink}}>YOUR PRODUCT · $49</div>
         </div>
-        <div style={{position: 'absolute', left: 60, top: 640, fontFamily: SANS, fontWeight: 600, fontSize: 28, color: '#8A8FA0'}}>No messages yet. Say hi!</div>
+        <div style={{position: 'absolute', left: 60, top: 735, fontFamily: SANS, fontWeight: 600, fontSize: 28, color: '#8A8FA0'}}>No messages yet. Say hi!</div>
         {/* drafts-deleted counter */}
-        <div style={{position: 'absolute', left: 540, top: 820, translate: '-50% -50%', scale: `${snap(s, seg.D1.t + seg.D1.d + 0.8, 10)}`, rotate: '-4deg', background: P.red, color: '#fff', border: `6px solid ${P.ink}`, borderRadius: 18, boxShadow: `10px 10px 0 ${P.ink}`, padding: '14px 32px', fontFamily: SANS, fontWeight: 900, fontSize: 54, whiteSpace: 'nowrap'}}>DRAFTS DELETED: {deleted}</div>
+        <div style={{position: 'absolute', left: 540, top: 850, translate: '-50% -50%', scale: `${snap(s, seg.D1.t + seg.D1.d + 0.8, 10)}`, rotate: '-4deg', background: P.red, color: '#fff', border: `6px solid ${P.ink}`, borderRadius: 18, boxShadow: `10px 10px 0 ${P.ink}`, padding: '14px 32px', fontFamily: SANS, fontWeight: 900, fontSize: 54, whiteSpace: 'nowrap'}}>DRAFTS DELETED: {deleted}</div>
         {/* composer */}
         <div style={{position: 'absolute', left: 40, right: 40, top: 1050, height: 120, borderRadius: 60, background: '#fff', border: `5px solid ${idx >= 0 && text.length ? P.blue : '#C9CDD8'}`, display: 'flex', alignItems: 'center', paddingLeft: 40, paddingRight: 24, gap: 16}}>
           <div style={{flex: 1, fontFamily: SANS, fontWeight: 600, fontSize: 46, color: text ? P.ink : '#A0A5B5', whiteSpace: 'nowrap', overflow: 'hidden'}}>
@@ -295,7 +295,7 @@ const DMWorld: React.FC<{s: number}> = ({s}) => {
           </div>
         </div>
       )}
-      <HookSticker s={s} text={'YOUR CUSTOMER\nALMOST MESSAGED YOU'} until={2.8} y={300} />
+      <HookSticker s={s} text={'YOUR CUSTOMER\nALMOST MESSAGED YOU'} until={2.8} y={345} />
       <Outro s={s} from={seg.N1.t - 0.05} kit="mind" kitAt={15.48} linkAt={17.72}
         lines={[{at: 9.8, text: 'They almost asked.'}, {at: 11.14, text: 'Three times.', mark: P.red}, {at: 12.2, text: 'The questions they'}, {at: 13.0, text: 'never send'}, {at: 13.5, text: 'cost you sales.', mark: P.yellow}]} />
     </div>
