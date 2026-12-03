@@ -26,6 +26,8 @@ import {Bullied, BULLIED_FRAMES} from './Bullied';
 import {RichCandy, RICH_CANDY_FRAMES} from './RichCandy';
 import {BrokeIQ, BROKE_IQ_FRAMES} from './BrokeIQ';
 import {SchoolMoney, SCHOOL_MONEY_FRAMES} from './SchoolMoney';
+import {LamboBroke, LAMBO_FRAMES} from './LamboBroke';
+import {MindTenSeconds, MIND_TEN_SECONDS_FRAMES} from './MindReel';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -63,6 +65,14 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SchoolMoneyTikTokNoSong" component={SchoolMoney} defaultProps={{music: 'none' as const}} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="SchoolMoneyWide" component={SchoolMoney} defaultProps={{wide: true}} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="SchoolMoneyWideNoSong" component={SchoolMoney} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={SCHOOL_MONEY_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="LamboBrokeTikTok" component={LamboBroke} durationInFrames={LAMBO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LamboBrokeTikTokNoSong" component={LamboBroke} defaultProps={{music: 'none' as const}} durationInFrames={LAMBO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="LamboBrokeWide" component={LamboBroke} defaultProps={{wide: true}} durationInFrames={LAMBO_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="LamboBrokeWideNoSong" component={LamboBroke} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={LAMBO_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="MindTenSecondsTikTok" component={MindTenSeconds} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MindTenSecondsTikTokNoSong" component={MindTenSeconds} defaultProps={{music: 'none' as const}} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MindTenSecondsWide" component={MindTenSeconds} defaultProps={{wide: true}} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="MindTenSecondsWideNoSong" component={MindTenSeconds} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />

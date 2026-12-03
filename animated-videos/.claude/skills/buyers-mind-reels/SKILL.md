@@ -91,6 +91,43 @@ side-chain ducked under the voice (`ffmpeg ... sidechaincompress=threshold=0.03:
 saved as `public/music/song-bed-N.wav` (git-ignored). V1 keeps using "meaningful love" (section 5).
 SFX for V2: `sfx-soft/whoosh` under every camera glide + ~7 accents, same rules as section 5.
 
+## V3 — "Inner Monologue" product reels (Dec 2026, the format that sells the toolkits)
+
+A third saved style. **Use it only for videos that promote the product** (Fix Your Product Toolkit + Inside the Buyers
+Mind Toolkit). V2 stays the default for the money/psychology reels; never replace V1 or V2 with it.
+Code: `src/MindReel.tsx` (episode 01 "Ten seconds", compositions `MindTenSeconds*`). Built to be repeated: a new episode
+only changes the `EP` data (hook lines, thoughts, what the finger looks at, stats, timings) and the voice files.
+
+**Look:** warm paper `#F2EEE4` (soft vignette, no grid), ink `#121212` with 5–8 px outlines and **hard offset shadows**
+(neo-brutalist), hot red `#FF3B2F` only for the moment a sale dies (scam, price shock, TAB CLOSED, LINK IN BIO),
+highlighter yellow `#FFD60A` = toolkit 01, cobalt `#2B59FF` = toolkit 02. Type: Inter 900 uppercase, tight tracking for
+narration; Fraunces italic for the buyer's thoughts. Stickers are rotated ±2–7°.
+
+**Format (≈45 s):**
+1. Hook in giant kinetic type, the red-marked word slams in with a screen shake (frame 0 already has text).
+2. A phone shows **YOUR PRODUCT** page (image, price, 0 reviews, ADD TO CART). A 0:00→0:10 clock sticker counts.
+   The buyer's thoughts type out one by one in bubbles stacked on the right; old thoughts turn grey. A finger dot moves to
+   whatever the thought is about (price turns red on "how much", "(0 reviews)" turns red on "no reviews").
+3. The finger hits ✕: phone collapses, red **TAB CLOSED** stamp, "They never came back."
+4. 1–2 real stats on stamped cards with the source as a black tag (counters + a small visual: progress bar, carts falling).
+5. Callback: the grey thoughts float back. "Your buyer told you exactly why they left. Just not out loud."
+6. The two toolkits slam in as slabs with a one-line promise each.
+7. Red **LINK IN BIO** sticker + a line that loops back to the hook ("before the next one closes the tab").
+
+**Voices:** narrator = Inworld `Grayson`; buyer thoughts = Inworld `Ashley` with `highpass=f=180,aecho=0.85:0.7:55:0.22`.
+Each line is its own TTS clip, placed with `adelay` into one `public/voN/voiceover.wav`; Whisper for the narrator timings.
+SFX: pop per thought, thud on scam / tab close / each toolkit, chime on the CTA. Song bed as V2, volume 0.5.
+
+**Wide:** the 1080×1920 stage is drawn centred in 1920×1080, shifted up 220 px (the safe band y 270..1250 fits).
+
+**Facts:** stats must be real and named (episode 01: Nielsen Norman Group, first 10 seconds decide stay/leave;
+Baymard Institute, ~70% average cart abandonment). The product page is a generic "YOUR PRODUCT" mock; don't claim
+specific contents of the toolkits until the owner gives them (`src/brand.ts` points are drafts).
+
+**Next episode ideas (same template):** "They added it to cart and left" (cart page, shipping cost shock) · "They
+screenshotted your product and never came back" · "They read your reviews: here's what they were looking for" ·
+"They clicked your ad, then checked your Instagram" · "They asked a friend first".
+
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 
 Write in plain spoken English, short clauses, no jargon. Exactly this order:

@@ -1,0 +1,6 @@
+N1|Your customer thought your product was a scam. And left in ten seconds. Here's every thought they had.
+B1|Okay... what even is this?
+B2|Wait. How much?
+B3|No reviews? Is this a scam?
+B4|Eh. I'll come back later.
+N2|They never came back. Nielsen Norman Group found the first ten seconds decide if people stay on a page, or leave. And Baymard Institute puts the average online cart abandonment rate at about seventy percent. Your buyer told you exactly why they left. Just not out loud. So we built two toolkits. Fix Your Product, to find what's killing the sale. And Inside the Buyers Mind, to hear what they're really thinking. Link in bio. Before the next one closes the tab.
