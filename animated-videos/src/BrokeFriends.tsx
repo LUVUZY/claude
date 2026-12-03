@@ -62,7 +62,7 @@ const World: React.FC<{s: number}> = ({s}) => {
 
       {/* D — what predicts who climbs out (0,7200) */}
       <Pill x={0} y={6820} text="WHO CLIMBS OUT OF POVERTY?" size={30} s={s} at={16.3} />
-      <Trend x={-300} y={7120} pts={[[0, 0], [150, -20], [300, -70], [450, -160], [600, -300]]} s={s} at={17.8} d={1.6} rider={1} />
+      <Trend x={-300} y={7200} pts={[[0, 0], [150, -15], [300, -50], [450, -110], [600, -200]]} s={s} at={17.8} d={1.6} rider={1} />
       <WordBox x={-200} y={7350} w={300} h={110} text="GRADES" size={44} s={s} at={20.4} />
       <Cross x={-200} y={7350} size={150} s={s} at={21.1} />
       <WordBox x={200} y={7350} w={300} h={110} text="FRIENDS" size={44} solid s={s} at={22.5} />

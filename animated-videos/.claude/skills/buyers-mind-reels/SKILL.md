@@ -152,7 +152,8 @@ for the first ~3 s. Generic UIs only ("yourstore", no real app branding). ~20–
   "You can delete them. Or learn from them."
 - **Typed & Deleted** (vo30, Inside the Buyers Mind): buyer DM composer types and backspaces three questions, "DRAFTS DELETED: 3",
   "never mind.", seller inbox "0 new messages".
-Ask the owner which wins; the winner(s) become numbered series alongside Group Chat.
+**Owner verdict:** Search History liked most, Comment Section "a lil"; Typed & Deleted not mentioned. Make more
+Search History / Group Chat episodes first.
 
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 
