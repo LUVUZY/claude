@@ -30,6 +30,7 @@ import {LamboBroke, LAMBO_FRAMES} from './LamboBroke';
 import {MindTenSeconds, MIND_TEN_SECONDS_FRAMES} from './MindReel';
 import {TrustMeter, TRUST_METER_FRAMES} from './TrustMeter';
 import {GroupChat, GROUP_CHAT_FRAMES} from './GroupChat';
+import {BrokeFriends, BROKE_FRIENDS_FRAMES} from './BrokeFriends';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
@@ -101,6 +102,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TypedDeletedTikTokNoSong" component={TypedDeleted} defaultProps={{music: 'none' as const}} durationInFrames={DM_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TypedDeletedWide" component={TypedDeleted} defaultProps={{wide: true}} durationInFrames={DM_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="TypedDeletedWideNoSong" component={TypedDeleted} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={DM_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BrokeFriendsTikTok" component={BrokeFriends} durationInFrames={BROKE_FRIENDS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BrokeFriendsTikTokNoSong" component={BrokeFriends} defaultProps={{music: 'none' as const}} durationInFrames={BROKE_FRIENDS_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BrokeFriendsWide" component={BrokeFriends} defaultProps={{wide: true}} durationInFrames={BROKE_FRIENDS_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BrokeFriendsWideNoSong" component={BrokeFriends} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BROKE_FRIENDS_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
