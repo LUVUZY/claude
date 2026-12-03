@@ -139,7 +139,20 @@ Owner feedback on `MindTenSeconds`: "wasn't very engaging". Three shorter (19–
 - **Case File** (`src/CaseFile.tsx`, vo27, narrator Inworld `Victor`): true-crime parody "Who killed the sale?" — cork
   board, polaroid suspects (shipping cost, forced account, zero reviews), red string, flashlight, stamps; Baymard fact;
   "The real killer? Nobody asked the buyer." → Fix Your Product dossier. Built as a numbered series (#002 next).
-Ask the owner which one wins before making more of any; then make that the template.
+**Result: Group Chat won** ("the best here was group chat"). Why it worked: a phone UI everyone uses daily, real-sounding
+people talking (several voices), no lecture, ~20 s, the seller only appears at the end.
+
+### Native-UI round 2 (Dec 3, 2026) — `src/NativeReels.tsx`, all built on the Group Chat formula
+Recipe: buyer voices (Inworld Ashley/Whitney/Wade/Mark), one clip per line → `src/voN-segs.json`; Grayson narrator at the
+end; shared `Outro` (giant uppercase lines with red/yellow highlight → toolkit slab → LINK IN BIO); `HookSticker` at y 300
+for the first ~3 s. Generic UIs only ("yourstore", no real app branding). ~20–24 s each.
+- **Search History** (vo28, Inside the Buyers Mind): buyer types "is yourstore legit / reviews / scam / cheaper version of
+  this"; forum results, "No reviews found", scam thread, then a $29 alternative with 2,140 reviews gets "Added to cart (not yours)".
+- **Comment Section** (vo29, Fix Your Product): dark comment sheet under your post; four commenters roast it, likes climb;
+  "You can delete them. Or learn from them."
+- **Typed & Deleted** (vo30, Inside the Buyers Mind): buyer DM composer types and backspaces three questions, "DRAFTS DELETED: 3",
+  "never mind.", seller inbox "0 new messages".
+Ask the owner which wins; the winner(s) become numbered series alongside Group Chat.
 
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 

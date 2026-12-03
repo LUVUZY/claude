@@ -31,6 +31,7 @@ import {MindTenSeconds, MIND_TEN_SECONDS_FRAMES} from './MindReel';
 import {TrustMeter, TRUST_METER_FRAMES} from './TrustMeter';
 import {GroupChat, GROUP_CHAT_FRAMES} from './GroupChat';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
+import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -88,6 +89,18 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CaseFileTikTokNoSong" component={CaseFile} defaultProps={{music: 'none' as const}} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="CaseFileWide" component={CaseFile} defaultProps={{wide: true}} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="CaseFileWideNoSong" component={CaseFile} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="SearchHistoryTikTok" component={SearchHistory} durationInFrames={SEARCH_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SearchHistoryTikTokNoSong" component={SearchHistory} defaultProps={{music: 'none' as const}} durationInFrames={SEARCH_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SearchHistoryWide" component={SearchHistory} defaultProps={{wide: true}} durationInFrames={SEARCH_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="SearchHistoryWideNoSong" component={SearchHistory} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={SEARCH_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CommentSectionTikTok" component={CommentSection} durationInFrames={COMMENT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CommentSectionTikTokNoSong" component={CommentSection} defaultProps={{music: 'none' as const}} durationInFrames={COMMENT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CommentSectionWide" component={CommentSection} defaultProps={{wide: true}} durationInFrames={COMMENT_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CommentSectionWideNoSong" component={CommentSection} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={COMMENT_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="TypedDeletedTikTok" component={TypedDeleted} durationInFrames={DM_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TypedDeletedTikTokNoSong" component={TypedDeleted} defaultProps={{music: 'none' as const}} durationInFrames={DM_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TypedDeletedWide" component={TypedDeleted} defaultProps={{wide: true}} durationInFrames={DM_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="TypedDeletedWideNoSong" component={TypedDeleted} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={DM_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
