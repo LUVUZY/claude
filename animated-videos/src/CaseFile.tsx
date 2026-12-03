@@ -100,7 +100,7 @@ const Board: React.FC<{s: number}> = ({s}) => {
   return (
     <>
       {/* cork texture */}
-      <svg width={3400} height={3400} style={{position: 'absolute', left: -700, top: -500}}>
+      <svg width={5600} height={6400} style={{position: 'absolute', left: -1700, top: -1800}}>
         <filter id="cork"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves={2} seed={4} /><feColorMatrix values="0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0.55 0" /></filter>
         <rect width="100%" height="100%" fill={CORK} />
         <rect width="100%" height="100%" filter="url(#cork)" />

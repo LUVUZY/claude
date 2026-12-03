@@ -48,7 +48,7 @@ const Bubble: React.FC<{s: number; m: Msg}> = ({s, m}) => {
     <div style={{display: 'flex', justifyContent: m.me ? 'flex-end' : 'flex-start', height: H(m), alignItems: 'flex-start'}}>
       <div style={{scale: `${0.6 + 0.4 * p}`, opacity: Math.min(1, p * 2), transformOrigin: m.me ? '100% 100%' : '0 100%', maxWidth: 760}}>
         {m.card && (
-          <div style={{width: 560, background: '#16161C', borderRadius: '36px 36px 0 0', overflow: 'hidden', border: `3px solid ${ME}`, borderBottom: 'none'}}>
+          <div style={{width: 660, background: '#16161C', borderRadius: '36px 36px 0 0', overflow: 'hidden', border: `3px solid ${ME}`, borderBottom: 'none'}}>
             <div style={{height: 210, background: '#EDE8DC', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
               <div style={{width: 120, height: 120, borderRadius: 18, background: P.yellow, border: `6px solid ${P.ink}`, boxShadow: `8px 8px 0 ${P.ink}`, rotate: '-6deg'}} />
             </div>
@@ -58,7 +58,7 @@ const Bubble: React.FC<{s: number; m: Msg}> = ({s, m}) => {
             </div>
           </div>
         )}
-        <div style={{background: m.me ? ME : THEM, color: '#FFFFFF', borderRadius: m.card ? '0 0 36px 36px' : 40, padding: '22px 34px', fontFamily: SANS, fontWeight: 600, fontSize: 54, lineHeight: 1.15, width: m.card ? 560 : undefined, boxSizing: 'border-box', boxShadow: said ? 'none' : undefined}}>
+        <div style={{background: m.me ? ME : THEM, color: '#FFFFFF', borderRadius: m.card ? '0 0 36px 36px' : 40, padding: '22px 34px', fontFamily: SANS, fontWeight: 600, fontSize: 54, lineHeight: 1.15, width: m.card ? 660 : undefined, boxSizing: 'border-box', boxShadow: said ? 'none' : undefined}}>
           {m.text}
         </div>
       </div>
