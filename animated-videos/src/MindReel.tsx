@@ -200,7 +200,7 @@ const EP = {
     {at: 15.4, on: 'close'},
   ] as Focus[],
   thoughts: [
-    {at: 6.06, dur: 1.9, text: 'Okay… what even is this?', side: 'r' as const, y: 470},
+    {at: 6.06, dur: 1.9, text: 'Okay…\nwhat even is this?', side: 'r' as const, y: 490},
     {at: 8.68, dur: 1.4, text: 'Wait. How much?', side: 'r' as const, y: 670},
     {at: 10.92, dur: 2.2, text: 'No reviews?\nIs this a scam?', side: 'r' as const, y: 880},
     {at: 13.92, dur: 2.3, text: "Eh. I'll come\nback later.", side: 'r' as const, y: 1110},
@@ -224,7 +224,7 @@ const World: React.FC<{s: number}> = ({s}) => {
       {/* PHONE + THOUGHTS */}
       {between(s, EP.phoneAt, EP.closeAt + 0.6) && (
         <>
-          <Sticker x={540} y={300} text={EP.hook2.text} s={s} at={EP.hook2.at} bg={P.yellow} size={30} rot={-2} out={EP.closeAt} />
+          <Sticker x={540} y={335} text={EP.hook2.text} s={s} at={EP.hook2.at} bg={P.yellow} size={30} rot={-2} out={EP.closeAt} />
           <Phone s={s} x={330} y={790} at={EP.phoneAt} closeAt={EP.closeAt} focus={EP.focus} price={EP.price} priceAt={EP.priceAt} reviewsAt={EP.reviewsAt} sc={0.86} />
           {/* clock */}
           <div style={{position: 'absolute', left: 175, top: 400, translate: '-50% -50%', scale: `${snap(s, 5.8) * 0.85}`, rotate: '6deg', background: clock >= 8 ? P.red : P.white, border: `6px solid ${P.ink}`, borderRadius: 999, boxShadow: `8px 8px 0 ${P.ink}`, width: 150, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 52, color: clock >= 8 ? P.white : P.ink, fontVariantNumeric: 'tabular-nums'}}>
