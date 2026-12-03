@@ -1,0 +1,8 @@
+J1|Ashley|Okay, should I buy this?
+M1|Whitney|Who even sells that?
+J2|Ashley|I don't know, some small brand.
+M2|Whitney|Reviews?
+J3|Ashley|None.
+M3|Whitney|Then no.
+J4|Ashley|Yeah, you're right.
+N1|Grayson|Your buyers are talking about you. Just not to you. The Inside the Buyers Mind Toolkit is built to help you hear what they say when you're not in the room. Link in bio.

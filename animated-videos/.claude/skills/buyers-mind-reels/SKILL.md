@@ -128,6 +128,19 @@ specific contents of the toolkits until the owner gives them (`src/brand.ts` poi
 screenshotted your product and never came back" · "They read your reviews: here's what they were looking for" ·
 "They clicked your ad, then checked your Instagram" · "They asked a friend first".
 
+### Product-reel style tests (Dec 3, 2026) — after V3 ep01 felt "alright, not special"
+Owner feedback on `MindTenSeconds`: "wasn't very engaging". Three shorter (19–41 s) prototypes, shared base `src/ProductKit.tsx`
+(stage, camera keys, shake, two-voice segment timing from `src/voN-segs.json`):
+- **V3.1 Trust Meter** (`src/TrustMeter.tsx`, vo25): POV, the screen IS the customer's phone; camera punches into the
+  price / brand / reviews; a BUYER TRUST meter drains 100→0 with red flashes; swipe away → "GONE." → head full of their
+  thoughts → Inside the Buyers Mind → LINK IN BIO. Hook is the buyer's own voice: "$49? For this?"
+- **Group Chat** (`src/GroupChat.tsx`, vo26): text-message story, two friends (Ashley + Whitney) talk themselves out of
+  buying; seller gets "0 new orders today"; "Your buyers are talking about you. Just not to you."
+- **Case File** (`src/CaseFile.tsx`, vo27, narrator Inworld `Victor`): true-crime parody "Who killed the sale?" — cork
+  board, polaroid suspects (shipping cost, forced account, zero reviews), red string, flashlight, stamps; Baymard fact;
+  "The real killer? Nobody asked the buyer." → Fix Your Product dossier. Built as a numbered series (#002 next).
+Ask the owner which one wins before making more of any; then make that the template.
+
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 
 Write in plain spoken English, short clauses, no jargon. Exactly this order:

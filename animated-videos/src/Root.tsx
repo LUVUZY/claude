@@ -28,6 +28,9 @@ import {BrokeIQ, BROKE_IQ_FRAMES} from './BrokeIQ';
 import {SchoolMoney, SCHOOL_MONEY_FRAMES} from './SchoolMoney';
 import {LamboBroke, LAMBO_FRAMES} from './LamboBroke';
 import {MindTenSeconds, MIND_TEN_SECONDS_FRAMES} from './MindReel';
+import {TrustMeter, TRUST_METER_FRAMES} from './TrustMeter';
+import {GroupChat, GROUP_CHAT_FRAMES} from './GroupChat';
+import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
 
 export const RemotionRoot: React.FC = () => (
@@ -73,6 +76,18 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MindTenSecondsTikTokNoSong" component={MindTenSeconds} defaultProps={{music: 'none' as const}} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MindTenSecondsWide" component={MindTenSeconds} defaultProps={{wide: true}} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="MindTenSecondsWideNoSong" component={MindTenSeconds} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={MIND_TEN_SECONDS_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="TrustMeterTikTok" component={TrustMeter} durationInFrames={TRUST_METER_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TrustMeterTikTokNoSong" component={TrustMeter} defaultProps={{music: 'none' as const}} durationInFrames={TRUST_METER_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TrustMeterWide" component={TrustMeter} defaultProps={{wide: true}} durationInFrames={TRUST_METER_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="TrustMeterWideNoSong" component={TrustMeter} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={TRUST_METER_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="GroupChatTikTok" component={GroupChat} durationInFrames={GROUP_CHAT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GroupChatTikTokNoSong" component={GroupChat} defaultProps={{music: 'none' as const}} durationInFrames={GROUP_CHAT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GroupChatWide" component={GroupChat} defaultProps={{wide: true}} durationInFrames={GROUP_CHAT_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="GroupChatWideNoSong" component={GroupChat} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={GROUP_CHAT_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CaseFileTikTok" component={CaseFile} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CaseFileTikTokNoSong" component={CaseFile} defaultProps={{music: 'none' as const}} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CaseFileWide" component={CaseFile} defaultProps={{wide: true}} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CaseFileWideNoSong" component={CaseFile} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={CASE_FILE_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
