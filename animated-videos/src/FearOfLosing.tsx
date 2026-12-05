@@ -12,7 +12,7 @@ export const FEAR_FRAMES = fr(64.2);
 // A coin that spins in place, landing on its face at `land`.
 const Coin: React.FC<{x: number; y: number; r: number; s: number; at: number; land: number; face: string}> = ({x, y, r, s, at, land, face}) => {
   const spin = s < land ? Math.cos((s - at) * 14) : 1;
-  const up = s < land ? Math.sin(Math.min(1, Math.max(0, (s - at) / (land - at))) * Math.PI) * 120 : 0;
+  const up = s < land ? Math.sin(Math.min(1, Math.max(0, (s - at) / (land - at))) * Math.PI) * 50 : 0;
   return (
     <div style={{position: 'absolute', left: x - r, top: y - r - up, width: r * 2, height: r * 2, borderRadius: '50%', border: `5px solid ${C.line}`, boxSizing: 'border-box', filter: GLOW, opacity: fade(s, at), scale: `${Math.max(0.06, Math.abs(spin))} 1`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 800, fontSize: r * 0.62, color: '#F4F4F4'}}>
       {s >= land ? face : '$'}
@@ -41,8 +41,11 @@ const World: React.FC<{s: number}> = ({s}) => (
 
     {/* C — Kahneman & Tversky: losses hurt ~2x (0,4800) */}
     <Pill x={0} y={4330} text="KAHNEMAN & TVERSKY" size={30} s={s} at={11.9} />
+    <Pawn x={0} y={4880} h={200} look="hero" op={fade(s, 12.2) * (1 - fade(s, 16.2, 0.3))} bob={Math.sin(s * 3) * 4} />
+    <div style={{position: 'absolute', left: 0, top: 4600, translate: '-50% -50%', fontFamily: FONT, fontWeight: 800, fontSize: 150, color: '#F4F4F4', filter: GLOW, opacity: pop(s, 14.6) * (1 - fade(s, 16.2, 0.3))}}>?</div>
+    <Caption x={0} y={4430} text="SOMETHING STRANGE ABOUT YOUR BRAIN" s={s} at={14.6} size={22} />
     <Bars x={-205} y={5000} max={2.25} h={430} w={170} gap={70} s={s} at={16.5}
-      items={[{label: 'LOSE $100', value: 2.25, text: (v) => `PAIN ${v.toFixed(1)}×`}, {label: 'WIN $100', value: 1, text: () => 'JOY 1×'}]} />
+      items={[{label: 'LOSE $100', value: 2.25, text: (v) => `PAIN ${v.toFixed(2)}×`}, {label: 'WIN $100', value: 1, text: () => 'JOY 1×'}]} />
     <Pill x={0} y={5130} text="1992 STUDY: ABOUT 2.25×" size={26} look="solid" s={s} at={21.8} />
 
     {/* D — the coin flip (0,7200) */}
@@ -63,7 +66,7 @@ const World: React.FC<{s: number}> = ({s}) => (
     {/* F — built to survive, not to get rich (0,12200) */}
     <WordBox x={0} y={11930} w={460} h={120} text="BUILT TO SURVIVE" size={40} solid s={s} at={45.8} />
     <WordBox x={0} y={12130} w={460} h={110} text="BUILT TO GET RICH" size={36} s={s} at={46.9} />
-    <Cross x={0} y={12130} size={170} s={s} at={47.5} />
+    <Cross x={0} y={12130} size={230} s={s} at={47.5} />
     <Pawn x={0} y={12470} h={150} look="line" op={fade(s, 44.4)} />
 
     {/* G — buyers have the same brain (0,14700) */}
