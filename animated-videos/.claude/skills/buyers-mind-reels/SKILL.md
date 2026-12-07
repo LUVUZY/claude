@@ -180,6 +180,11 @@ Account: 322K followers, 2.1M likes, 173 posts; posts 3–5 slideshows a day. La
 - Every effect card cites a real study (Levin & Gaeth 1988 framing; Simonson 1989 compromise; Worchel 1975 scarcity).
   The last slide is the toolkit card + LINK IN BIO. Post the same deck several times with different slide-1 hooks.
 
+**Owner rules for slideshows (Dec 7):** slideshows are PNG slides only. Never make video versions of them.
+"Make N videos" means the main Buyers Mind reels (V2 short format), not slideshows. Deck 01 "did well, looked cool".
+Next step: characters closer to the reference (taller egg heads with a grey offset rim, broad suit shoulders, lapels,
+mentor's hand on the seller's shoulder). Only make the extra hook variants or new decks when asked.
+
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 
 Write in plain spoken English, short clauses, no jargon. Exactly this order:
