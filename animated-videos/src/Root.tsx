@@ -130,6 +130,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Deck03" component={Deck} defaultProps={{deck: 'deck03'}} durationInFrames={DECKS.deck03.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck04" component={Deck} defaultProps={{deck: 'deck04'}} durationInFrames={DECKS.deck04.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck05" component={Deck} defaultProps={{deck: 'deck05'}} durationInFrames={DECKS.deck05.length} fps={30} width={1080} height={1440} />
+    <Composition id="Deck06" component={Deck} defaultProps={{deck: 'deck06'}} durationInFrames={DECKS.deck06.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck01TikTok" component={DeckVideo} defaultProps={{deck: 'deck01'}} durationInFrames={deckFrames('deck01')} fps={30} width={1080} height={1920} />
     <Composition id="Deck02TikTok" component={DeckVideo} defaultProps={{deck: 'deck02'}} durationInFrames={deckFrames('deck02')} fps={30} width={1080} height={1920} />
     <Composition id="Deck03TikTok" component={DeckVideo} defaultProps={{deck: 'deck03'}} durationInFrames={deckFrames('deck03')} fps={30} width={1080} height={1920} />
