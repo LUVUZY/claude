@@ -49,7 +49,7 @@ const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
     seller: {left: 0, top: 300, w: 1080, h: 1140, view: '360 450 520 549'},
   }[shot];
   return (
-    <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden'}}>
+    <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden', ...(shot === 'small' ? {maskImage: 'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 12%)', maskComposite: 'intersect'} : {})}}>
       <svg viewBox={cfg.view} width="100%" height="100%" preserveAspectRatio="xMidYMin slice">
         <image href={staticFile('slides/duo.png')} x={0} y={0} width={880} height={1168} />
         <EyesAt {...HEADS.m} e={m} />
