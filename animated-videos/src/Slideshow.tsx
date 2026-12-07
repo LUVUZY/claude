@@ -29,63 +29,64 @@ export type Slide = {
   cta?: 'mind' | 'fix';
 };
 
+// Eyes sit on the turned face (3/4 view, looking right).
+const EYE_X = [244, 274];
 const EyesG: React.FC<{e: Eyes}> = ({e}) => {
-  const xs = [170, 230];
-  if (e === 'happy') return <>{xs.map((x) => <path key={x} d={`M${x - 15} 132 Q${x} 112 ${x + 15} 132`} fill="none" stroke="#fff" strokeWidth={8} strokeLinecap="round" />)}</>;
-  if (e === 'flat') return <>{xs.map((x) => <path key={x} d={`M${x - 15} 122 H${x + 15} A15 15 0 0 1 ${x - 15} 122 Z`} fill="#fff" />)}</>;
-  const ry = e === 'wide' ? 24 : 18;
-  return <>{xs.map((x) => <ellipse key={x} cx={x} cy={128} rx={e === 'wide' ? 14 : 11} ry={ry} fill="#fff" />)}</>;
+  if (e === 'happy') return <>{EYE_X.map((x) => <path key={x} d={`M${x - 11} 158 Q${x} 142 ${x + 11} 158`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />)}</>;
+  if (e === 'flat') return <>{EYE_X.map((x) => <path key={x} d={`M${x - 12} 148 H${x + 12} A12 13 0 0 1 ${x - 12} 148 Z`} fill="#fff" />)}</>;
+  const w = e === 'wide';
+  return <>{EYE_X.map((x) => <ellipse key={x} cx={x} cy={152} rx={w ? 11 : 9} ry={w ? 18 : 14} fill="#fff" />)}</>;
 };
 
-// Faceless figure drawn in a 400x640 box: tall egg head with a grey offset rim, broad suit shoulders, lapels, white
-// collar V and tie. The Seller wears a yellow tie.
-const RIM = '#A8A398';
-const HEAD = 'M200 18 C266 18 302 76 300 142 C298 204 260 254 200 262 C140 254 102 204 100 142 C98 76 134 18 200 18 Z';
-const BODY = 'M8 900 L18 430 C26 350 86 306 160 292 L240 292 C314 306 374 350 382 430 L392 900 Z';
+// Faceless silhouette in a 400x700 box, turned 3/4 to the right: one shape for head, neck and suit, with a grey
+// offset rim on the back edge, white shirt V, white lapel lines and a tie (the Seller's is yellow).
+const RIM = '#9C9C9C';
+const BODY = 'M205 30 C262 28 300 90 296 160 C293 210 282 246 262 262 C252 270 242 272 236 274 L234 308 C280 325 335 360 360 415 C382 465 390 560 394 760 L6 760 C8 600 16 500 40 440 C66 380 130 330 176 300 L172 262 C146 238 128 200 126 150 C124 82 158 32 205 30 Z';
 const Person: React.FC<{eyes: Eyes; tie: string}> = ({eyes, tie}) => (
   <g>
-    <path d={BODY} fill={RIM} transform="translate(10 8)" />
+    <path d={BODY} fill={RIM} transform="translate(-13 -5)" />
     <path d={BODY} fill={INK} />
-    <path d="M160 292 L200 400 L240 292 Z" fill="#FFFFFF" />
-    <path d="M191 312 H209 L216 400 L200 432 L184 400 Z" fill={tie} stroke={INK} strokeWidth={3} />
-    <path d="M150 296 L118 360 L170 392 L198 470 M250 296 L282 360 L230 392 L202 470" stroke="#55524C" strokeWidth={5} fill="none" strokeLinejoin="round" />
-    <rect x={172} y={236} width={56} height={60} fill={INK} />
-    <path d={HEAD} fill={RIM} transform="translate(12 8)" />
-    <path d={HEAD} fill={INK} />
+    <path d="M198 314 L236 306 L262 328 L248 480 L232 480 Z" fill="#FFFFFF" />
+    <path d="M222 316 L242 312 L240 332 L250 432 L237 458 L224 432 L230 332 Z" fill={tie} stroke={tie === INK ? '#FFFFFF' : INK} strokeWidth={tie === INK ? 0 : 3} />
+    <path d="M222 316 L242 312 L240 332 L230 332 Z" fill={tie === INK ? INK : tie} />
+    <path d="M194 316 C204 390 216 470 228 600" stroke="#FFFFFF" strokeWidth={7} fill="none" strokeLinecap="round" />
+    <path d="M266 330 C262 410 258 500 256 600" stroke="#FFFFFF" strokeWidth={7} fill="none" strokeLinecap="round" />
+    <path d="M78 430 C90 520 96 620 96 760" stroke={RIM} strokeWidth={9} fill="none" />
     <EyesG e={eyes} />
   </g>
 );
-const Figure: React.FC<{eyes: Eyes; tie: string}> = ({eyes, tie}) => (
-  <svg viewBox="0 0 400 640" width="100%" height="100%" style={{overflow: 'visible'}}><Person eyes={eyes} tie={tie} /></svg>
-);
 
-// Two-shot: the Seller stands slightly behind, the Mentor in front with a hand on the Seller's shoulder.
-const Pair: React.FC<{m: Eyes; sl: Eyes}> = ({m, sl}) => (
-  <svg viewBox="0 0 820 700" width="100%" height="100%" style={{overflow: 'visible'}}>
-    <g transform="translate(410 60) scale(0.92)"><Person eyes={sl} tie={YELLOW} /></g>
-    <g><Person eyes={m} tie={INK} /></g>
-    {/* mentor's sleeve reaching across to the seller's shoulder */}
-    <path d="M330 470 C380 430 420 400 460 384 L478 420 C440 440 400 470 360 510 Z" fill={RIM} transform="translate(8 6)" />
-    <path d="M330 470 C380 430 420 400 460 384 L478 420 C440 440 400 470 360 510 Z" fill={INK} />
-    <path d="M452 380 C470 362 500 352 520 360 C534 366 532 384 516 392 L486 412 C476 420 462 420 454 410 Z" fill={INK} stroke={RIM} strokeWidth={5} />
-    <path d="M490 368 L508 384 M500 362 L518 376" stroke="#55524C" strokeWidth={4} strokeLinecap="round" />
+// The Mentor (left) and the Seller (right); the Mentor's hand rests on the Seller's shoulder in every shot.
+// Close-ups are crops of the same picture, like a camera punching in.
+const FINGERS: [number, number, number, number][] = [[514, 360, 550, 384], [516, 372, 553, 400], [511, 384, 546, 414], [502, 394, 530, 424]];
+const Pair: React.FC<{m: Eyes; sl: Eyes; view: string}> = ({m, sl, view}) => (
+  <svg viewBox={view} width="100%" height="100%" preserveAspectRatio="xMidYMin slice">
+    <Person eyes={m} tie={INK} />
+    <g transform="translate(400 12)"><Person eyes={sl} tie={YELLOW} /></g>
+    <path d="M310 620 C370 540 430 450 492 384" stroke={RIM} strokeWidth={78} fill="none" strokeLinecap="round" transform="translate(-6 -4)" />
+    <path d="M310 620 C370 540 430 450 492 384" stroke={INK} strokeWidth={70} fill="none" strokeLinecap="round" />
+    <ellipse cx={500} cy={378} rx={34} ry={26} fill={INK} stroke={RIM} strokeWidth={5} transform="rotate(30 500 378)" />
+    {FINGERS.map(([x1, y1, x2, y2], i) => (
+      <g key={i}>
+        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={RIM} strokeWidth={22} strokeLinecap="round" />
+        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={15} strokeLinecap="round" />
+      </g>
+    ))}
+    <ellipse cx={500} cy={378} rx={30} ry={22} fill={INK} transform="rotate(30 500 378)" />
   </svg>
 );
 
 const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
   if (shot === 'none') return null;
-  if (shot === 'mentor' || shot === 'seller') {
-    // Close-up: head and shoulders fill the lower slide.
-    return (
-      <div style={{position: 'absolute', left: 90, top: 470, width: 900, height: 900 * 1.6}}>
-        <Figure eyes={shot === 'mentor' ? m : sl} tie={shot === 'mentor' ? INK : YELLOW} />
-      </div>
-    );
-  }
-  const cfg = shot === 'two' ? {left: 40, top: 560, w: 1000} : {left: 330, top: 1020, w: 460};
+  const cfg = {
+    two: {left: 0, top: 430, w: 1080, h: 1010, view: '-10 0 820 760'},
+    small: {left: 210, top: 880, w: 660, h: 560, view: '-10 0 820 700'},
+    mentor: {left: 0, top: 330, w: 1080, h: 1110, view: '-10 10 560 580'},
+    seller: {left: 0, top: 330, w: 1080, h: 1110, view: '300 20 560 580'},
+  }[shot];
   return (
-    <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.w * (700 / 820)}}>
-      <Pair m={m} sl={sl} />
+    <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden'}}>
+      <Pair m={m} sl={sl} view={cfg.view} />
     </div>
   );
 };
