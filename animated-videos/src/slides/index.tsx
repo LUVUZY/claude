@@ -1,11 +1,41 @@
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Slide, SlideView} from '../Slideshow';
 import {DECK01} from './deck01';
+import {DECK02} from './deck02';
+import {DECK03} from './deck03';
+import {DECK04} from './deck04';
 
-export const DECKS: Record<string, Slide[]> = {deck01: DECK01};
+export const DECKS: Record<string, Slide[]> = {deck01: DECK01, deck02: DECK02, deck03: DECK03, deck04: DECK04};
+
+// Photo-mode stills: one frame = one slide.
 export const Deck: React.FC<{deck: string}> = ({deck}) => {
   const f = useCurrentFrame();
   const s = DECKS[deck];
   return <SlideView slide={s[Math.min(f, s.length - 1)]} />;
+};
+
+// Video version: each slide holds long enough to read (1.3 s + 0.045 s per character), cards a bit longer.
+const hold = (s: Slide) => Math.round((1.3 + s.text.length * 0.045 + (s.card ? 1.2 : 0) + (s.cta ? 1.5 : 0)) * 30);
+export const deckFrames = (deck: string) => DECKS[deck].reduce((a, s) => a + hold(s), 0);
+export const DeckVideo: React.FC<{deck: string; music?: 'loud' | 'none'}> = ({deck, music = 'loud'}) => {
+  const slides = DECKS[deck];
+  let t = 0;
+  return (
+    <AbsoluteFill style={{background: '#F2EEE4'}}>
+      {music === 'loud' && <Audio src={staticFile('music/slides-song.wav')} volume={0.8} />}
+      {slides.map((s, i) => {
+        const from = t;
+        t += hold(s);
+        return (
+          <Sequence key={i} from={from} durationInFrames={hold(s)}>
+            {/* 1080x1440 slide scaled to 0.82 and placed in the TikTok safe band (top ~13% .. ~75%) */}
+            <div style={{position: 'absolute', left: (1080 - 1080 * 0.82) / 2, top: 250, width: 1080, height: 1440, scale: '0.82', transformOrigin: 'top left', overflow: 'hidden', borderRadius: 24}}>
+              <SlideView slide={s} />
+            </div>
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
 };
