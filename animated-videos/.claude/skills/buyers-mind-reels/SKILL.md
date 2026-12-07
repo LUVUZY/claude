@@ -184,6 +184,9 @@ Account: 322K followers, 2.1M likes, 173 posts; posts 3–5 slideshows a day. La
 "Make N videos" means the main Buyers Mind reels (V2 short format), not slideshows. Deck 01 "did well, looked cool".
 Next step: characters closer to the reference (taller egg heads with a grey offset rim, broad suit shoulders, lapels,
 mentor's hand on the seller's shoulder). Only make the extra hook variants or new decks when asked.
+Characters v3 (Dec 7): the owner rejected hand-drawn SVG figures twice. Now `public/slides/duo.png` is an illustrated
+two-shot generated with Higgsfield (gpt_image_2_6, text prompt only, never their images) and upscaled. Eyes are
+drawn on top (`HEADS` in Slideshow.tsx); close-ups are viewBox crops of the same art. Don't go back to drawn figures.
 
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 

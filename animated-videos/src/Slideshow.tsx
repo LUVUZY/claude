@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import './brand';
 
 // "Buyers Mind slideshows": TikTok photo-mode carousels (1080x1440, 3:4), one frame = one slide.
@@ -8,7 +8,7 @@ import './brand';
 // question → answer → "Why?" → named effect loop, 15–25 slides. Our own look: Buyers Mind paper + ink palette, our own
 // characters (the Mentor and the Seller, yellow tie), real named studies on the cards, toolkit CTA on the last slide.
 
-const PAPER = '#F2EEE4';
+const PAPER = '#F3EDE1';
 const INK = '#121212';
 const RED = '#FF3B2F';
 const YELLOW = '#FFD60A';
@@ -29,64 +29,32 @@ export type Slide = {
   cta?: 'mind' | 'fix';
 };
 
-// Eyes sit on the turned face (3/4 view, looking right).
-const EYE_X = [244, 274];
-const EyesG: React.FC<{e: Eyes}> = ({e}) => {
-  if (e === 'happy') return <>{EYE_X.map((x) => <path key={x} d={`M${x - 11} 158 Q${x} 142 ${x + 11} 158`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />)}</>;
-  if (e === 'flat') return <>{EYE_X.map((x) => <path key={x} d={`M${x - 12} 148 H${x + 12} A12 13 0 0 1 ${x - 12} 148 Z`} fill="#fff" />)}</>;
+// Characters: one illustrated two-shot (public/slides/duo.png, 880x1168 coordinate space, generated for us with
+// Higgsfield and upscaled). Eyes are drawn on top so each slide can change the expression; close-ups are crops.
+const HEADS = {m: {x: 250, y: 642}, sl: {x: 744, y: 656}};
+const EyesAt: React.FC<{x: number; y: number; e: Eyes}> = ({x, y, e}) => {
+  const xs = [x - 20, x + 20];
+  if (e === 'happy') return <>{xs.map((cx) => <path key={cx} d={`M${cx - 9} ${y + 4} Q${cx} ${y - 9} ${cx + 9} ${y + 4}`} fill="none" stroke="#fff" strokeWidth={4.5} strokeLinecap="round" />)}</>;
+  if (e === 'flat') return <>{xs.map((cx) => <path key={cx} d={`M${cx - 10} ${y - 4} H${cx + 10} A10 11 0 0 1 ${cx - 10} ${y - 4} Z`} fill="#fff" />)}</>;
   const w = e === 'wide';
-  return <>{EYE_X.map((x) => <ellipse key={x} cx={x} cy={152} rx={w ? 11 : 9} ry={w ? 18 : 14} fill="#fff" />)}</>;
+  return <>{xs.map((cx) => <ellipse key={cx} cx={cx} cy={y} rx={w ? 9 : 7.5} ry={w ? 15 : 12} fill="#fff" />)}</>;
 };
-
-// Faceless silhouette in a 400x700 box, turned 3/4 to the right: one shape for head, neck and suit, with a grey
-// offset rim on the back edge, white shirt V, white lapel lines and a tie (the Seller's is yellow).
-const RIM = '#9C9C9C';
-const BODY = 'M205 30 C262 28 300 90 296 160 C293 210 282 246 262 262 C252 270 242 272 236 274 L234 308 C280 325 335 360 360 415 C382 465 390 560 394 760 L6 760 C8 600 16 500 40 440 C66 380 130 330 176 300 L172 262 C146 238 128 200 126 150 C124 82 158 32 205 30 Z';
-const Person: React.FC<{eyes: Eyes; tie: string}> = ({eyes, tie}) => (
-  <g>
-    <path d={BODY} fill={RIM} transform="translate(-13 -5)" />
-    <path d={BODY} fill={INK} />
-    <path d="M198 314 L236 306 L262 328 L248 480 L232 480 Z" fill="#FFFFFF" />
-    <path d="M222 316 L242 312 L240 332 L250 432 L237 458 L224 432 L230 332 Z" fill={tie} stroke={tie === INK ? '#FFFFFF' : INK} strokeWidth={tie === INK ? 0 : 3} />
-    <path d="M222 316 L242 312 L240 332 L230 332 Z" fill={tie === INK ? INK : tie} />
-    <path d="M194 316 C204 390 216 470 228 600" stroke="#FFFFFF" strokeWidth={7} fill="none" strokeLinecap="round" />
-    <path d="M266 330 C262 410 258 500 256 600" stroke="#FFFFFF" strokeWidth={7} fill="none" strokeLinecap="round" />
-    <path d="M78 430 C90 520 96 620 96 760" stroke={RIM} strokeWidth={9} fill="none" />
-    <EyesG e={eyes} />
-  </g>
-);
-
-// The Mentor (left) and the Seller (right); the Mentor's hand rests on the Seller's shoulder in every shot.
-// Close-ups are crops of the same picture, like a camera punching in.
-const FINGERS: [number, number, number, number][] = [[514, 360, 550, 384], [516, 372, 553, 400], [511, 384, 546, 414], [502, 394, 530, 424]];
-const Pair: React.FC<{m: Eyes; sl: Eyes; view: string}> = ({m, sl, view}) => (
-  <svg viewBox={view} width="100%" height="100%" preserveAspectRatio="xMidYMin slice">
-    <Person eyes={m} tie={INK} />
-    <g transform="translate(400 12)"><Person eyes={sl} tie={YELLOW} /></g>
-    <path d="M310 620 C370 540 430 450 492 384" stroke={RIM} strokeWidth={78} fill="none" strokeLinecap="round" transform="translate(-6 -4)" />
-    <path d="M310 620 C370 540 430 450 492 384" stroke={INK} strokeWidth={70} fill="none" strokeLinecap="round" />
-    <ellipse cx={500} cy={378} rx={34} ry={26} fill={INK} stroke={RIM} strokeWidth={5} transform="rotate(30 500 378)" />
-    {FINGERS.map(([x1, y1, x2, y2], i) => (
-      <g key={i}>
-        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={RIM} strokeWidth={22} strokeLinecap="round" />
-        <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={15} strokeLinecap="round" />
-      </g>
-    ))}
-    <ellipse cx={500} cy={378} rx={30} ry={22} fill={INK} transform="rotate(30 500 378)" />
-  </svg>
-);
 
 const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
   if (shot === 'none') return null;
   const cfg = {
-    two: {left: 0, top: 430, w: 1080, h: 1010, view: '-10 0 820 760'},
-    small: {left: 210, top: 880, w: 660, h: 560, view: '-10 0 820 700'},
-    mentor: {left: 0, top: 330, w: 1080, h: 1110, view: '-10 10 560 580'},
-    seller: {left: 0, top: 330, w: 1080, h: 1110, view: '300 20 560 580'},
+    two: {left: 0, top: 497, w: 1080, h: 943, view: '0 400 880 768'},
+    small: {left: 230, top: 927, w: 620, h: 513, view: '0 440 880 728'},
+    mentor: {left: 0, top: 300, w: 1080, h: 1140, view: '-10 440 520 549'},
+    seller: {left: 0, top: 300, w: 1080, h: 1140, view: '360 450 520 549'},
   }[shot];
   return (
     <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden'}}>
-      <Pair m={m} sl={sl} view={cfg.view} />
+      <svg viewBox={cfg.view} width="100%" height="100%" preserveAspectRatio="xMidYMin slice">
+        <image href={staticFile('slides/duo.png')} x={0} y={0} width={880} height={1168} />
+        <EyesAt {...HEADS.m} e={m} />
+        <EyesAt {...HEADS.sl} e={sl} />
+      </svg>
     </div>
   );
 };
