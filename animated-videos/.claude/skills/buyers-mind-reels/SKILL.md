@@ -163,6 +163,23 @@ hook "$20,000 is easier than you think" (copied from a viral video). Rules for n
 - **Loop ending:** the last line comes back to the opening ("So… would you flip?", counter climbs to $20,000 again).
 - Money-math hooks work without outside stats ("200 × $100 = 400 × $50 = 40 × $500").
 
+## Slideshows (TikTok photo mode) — studied from @compel.marketing, Dec 7 2026
+Account: 322K followers, 2.1M likes, 173 posts; posts 3–5 slideshows a day. Last 10 posts: 116K, 64K, 35K, 17K, 7.6K,
+7.2K, 7.0K, 6.8K, 4.2K, 3.0K views. Saves are high (2.6–3.7% of views): people save these as reference.
+- Format: 3:4 slides (1320x1760), white background, two faceless suited characters whose eyes carry the emotion (open,
+  squint, happy ^^). One short line of text per slide at the top. 12–25 slides. A trending slowed song. The caption is
+  only "Follow for more business content…". The last slide is "follow for more" or a punchline ("So I can sell anything to anyone").
+- Slide 1 hook: "Imagine you're selling a $30 bag… and nobody's buying." Slide 2: "Okay…". The rest is a dialogue loop:
+  mentor shows an A-vs-B card ("Which do you buy?") → student answers → "Why?" → reason → "That's the ___ effect."
+  → "What else?" → repeat ×3. Variant: a numbered listicle ("1. The Framing Effect … 9. Endowment Effect").
+- They mass-test hooks: the SAME slides (yogurt framing, bag+free watch bundle, "only a few left" scarcity) went out
+  5+ times with a different first slide/scene: 116K vs 16.7K vs 7.0K vs 6.8K vs 3.0K. The hook and slide-1 image decide it.
+- Don't copy their characters, art or text. Ours: `src/Slideshow.tsx` (paper + ink, the Mentor and the Seller with a
+  yellow tie), decks in `src/slides/deckNN.tsx`, registered in `src/slides/index.tsx` (no React elements in defaultProps).
+  Render: `npx remotion render src/index.ts DeckNN out/deckNN --sequence --image-format=png`.
+- Every effect card cites a real study (Levin & Gaeth 1988 framing; Simonson 1989 compromise; Worchel 1975 scarcity).
+  The last slide is the toolkit card + LINK IN BIO. Post the same deck several times with different slide-1 hooks.
+
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 
 Write in plain spoken English, short clauses, no jargon. Exactly this order:

@@ -34,6 +34,7 @@ import {BrokeFriends, BROKE_FRIENDS_FRAMES} from './BrokeFriends';
 import {FearOfLosing, FEAR_FRAMES} from './FearOfLosing';
 import {WouldYouFlip, FLIP_FRAMES} from './WouldYouFlip';
 import {TwentyK, TWENTYK_FRAMES} from './TwentyK';
+import {Deck, DECKS} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
 import {WhoTheyBecome, WTB_FRAMES} from './WhoTheyBecome';
@@ -121,6 +122,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TwentyKTikTokNoSong" component={TwentyK} defaultProps={{music: 'none' as const}} durationInFrames={TWENTYK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TwentyKWide" component={TwentyK} defaultProps={{wide: true}} durationInFrames={TWENTYK_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="TwentyKWideNoSong" component={TwentyK} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={TWENTYK_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="Deck01" component={Deck} defaultProps={{deck: 'deck01'}} durationInFrames={DECKS.deck01.length} fps={30} width={1080} height={1440} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
