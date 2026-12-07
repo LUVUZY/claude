@@ -187,6 +187,10 @@ mentor's hand on the seller's shoulder). Only make the extra hook variants or ne
 Characters v3 (Dec 7): the owner rejected hand-drawn SVG figures twice. Now `public/slides/duo.png` is an illustrated
 two-shot generated with Higgsfield (gpt_image_2_6, text prompt only, never their images) and upscaled. Eyes are
 drawn on top (`HEADS` in Slideshow.tsx); close-ups are viewBox crops of the same art. Don't go back to drawn figures.
+Owner wants VARIED scenes per slide (like the reference's desk-meeting posts), not one pose. Scenes in `SCENES`
+(Slideshow.tsx): duo, desk (seated meeting), mentorSit, sellerDesk, think. Shots: two, small, mentor, seller, desk,
+deskSmall, mentorSit, sellerDesk, think. Mix them: wide desk to open/close, close-ups for one-liners, deskSmall/small
+under cards. New scenes: generate with gpt_image_2_6 using duo's job id as image_references, then measure head x/y/k.
 
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 

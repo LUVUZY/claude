@@ -17,7 +17,7 @@ const GREEN = '#1E9E5A';
 const SANS = 'Inter, sans-serif';
 
 export type Eyes = 'open' | 'flat' | 'happy' | 'wide';
-type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'none';
+type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'desk' | 'deskSmall' | 'mentorSit' | 'sellerDesk' | 'think' | 'none';
 export type Opt = {label: string; sub?: string; art?: React.ReactNode; good?: boolean; bad?: boolean};
 export type Slide = {
   text: string;
@@ -31,29 +31,47 @@ export type Slide = {
 
 // Characters: one illustrated two-shot (public/slides/duo.png, 880x1168 coordinate space, generated for us with
 // Higgsfield and upscaled). Eyes are drawn on top so each slide can change the expression; close-ups are crops.
-const HEADS = {m: {x: 250, y: 642}, sl: {x: 744, y: 656}};
-const EyesAt: React.FC<{x: number; y: number; e: Eyes}> = ({x, y, e}) => {
-  const xs = [x - 20, x + 20];
-  if (e === 'happy') return <>{xs.map((cx) => <path key={cx} d={`M${cx - 9} ${y + 4} Q${cx} ${y - 9} ${cx + 9} ${y + 4}`} fill="none" stroke="#fff" strokeWidth={4.5} strokeLinecap="round" />)}</>;
-  if (e === 'flat') return <>{xs.map((cx) => <path key={cx} d={`M${cx - 10} ${y - 4} H${cx + 10} A10 11 0 0 1 ${cx - 10} ${y - 4} Z`} fill="#fff" />)}</>;
+// Each scene is one illustrated picture (generated for us with Higgsfield from a text prompt, styled on duo.png).
+// Eyes are drawn on top so expressions change per slide; `k` scales the eyes to the head size.
+type Head = {x: number; y: number; k: number};
+const SCENES: Record<string, {src: string; w: number; h: number; m?: Head; sl?: Head}> = {
+  duo: {src: 'slides/duo.png', w: 880, h: 1168, m: {x: 250, y: 642, k: 1}, sl: {x: 744, y: 656, k: 1}},
+  desk: {src: 'slides/desk.jpg', w: 1744, h: 2336, m: {x: 302, y: 1386, k: 0.72}, sl: {x: 1338, y: 1402, k: 0.72}},
+  mentorSit: {src: 'slides/mentor.jpg', w: 1744, h: 2336, m: {x: 850, y: 1000, k: 2.2}},
+  sellerDesk: {src: 'slides/seller.jpg', w: 1744, h: 2336, sl: {x: 929, y: 845, k: 2.4}},
+  think: {src: 'slides/think.jpg', w: 1744, h: 2336, sl: {x: 900, y: 950, k: 2.8}},
+};
+const EyesAt: React.FC<Head & {e: Eyes}> = ({x, y, k, e}) => {
+  const xs = [x - 20 * k, x + 20 * k];
+  if (e === 'happy') return <>{xs.map((cx) => <path key={cx} d={`M${cx - 9 * k} ${y + 4 * k} Q${cx} ${y - 9 * k} ${cx + 9 * k} ${y + 4 * k}`} fill="none" stroke="#fff" strokeWidth={4.5 * k} strokeLinecap="round" />)}</>;
+  if (e === 'flat') return <>{xs.map((cx) => <path key={cx} d={`M${cx - 10 * k} ${y - 4 * k} H${cx + 10 * k} A${10 * k} ${11 * k} 0 0 1 ${cx - 10 * k} ${y - 4 * k} Z`} fill="#fff" />)}</>;
   const w = e === 'wide';
-  return <>{xs.map((cx) => <ellipse key={cx} cx={cx} cy={y} rx={w ? 9 : 7.5} ry={w ? 15 : 12} fill="#fff" />)}</>;
+  return <>{xs.map((cx) => <ellipse key={cx} cx={cx} cy={y} rx={(w ? 9 : 7.5) * k} ry={(w ? 15 : 12) * k} fill="#fff" />)}</>;
+};
+
+const FEATHER = {maskImage: 'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 12%)', maskComposite: 'intersect'} as const;
+const SHOTS: Record<Exclude<Shot, 'none'>, {scene: string; left: number; top: number; w: number; h: number; view: string; feather?: boolean}> = {
+  two: {scene: 'duo', left: 0, top: 497, w: 1080, h: 943, view: '0 400 880 768'},
+  small: {scene: 'duo', left: 230, top: 927, w: 620, h: 513, view: '0 440 880 728', feather: true},
+  mentor: {scene: 'duo', left: 0, top: 300, w: 1080, h: 1140, view: '-10 440 520 549'},
+  seller: {scene: 'duo', left: 0, top: 300, w: 1080, h: 1140, view: '360 450 520 549'},
+  desk: {scene: 'desk', left: 0, top: 560, w: 1080, h: 860, view: '0 940 1744 1389'},
+  deskSmall: {scene: 'desk', left: 140, top: 900, w: 800, h: 540, view: '0 1150 1744 1178', feather: true},
+  mentorSit: {scene: 'mentorSit', left: 0, top: 330, w: 1080, h: 1110, view: '250 600 1300 1336'},
+  sellerDesk: {scene: 'sellerDesk', left: 0, top: 330, w: 1080, h: 1110, view: '-40 430 1824 1874'},
+  think: {scene: 'think', left: 0, top: 330, w: 1080, h: 1110, view: '250 480 1300 1336'},
 };
 
 const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
   if (shot === 'none') return null;
-  const cfg = {
-    two: {left: 0, top: 497, w: 1080, h: 943, view: '0 400 880 768'},
-    small: {left: 230, top: 927, w: 620, h: 513, view: '0 440 880 728'},
-    mentor: {left: 0, top: 300, w: 1080, h: 1140, view: '-10 440 520 549'},
-    seller: {left: 0, top: 300, w: 1080, h: 1140, view: '360 450 520 549'},
-  }[shot];
+  const cfg = SHOTS[shot];
+  const sc = SCENES[cfg.scene];
   return (
-    <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden', ...(shot === 'small' ? {maskImage: 'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 12%)', maskComposite: 'intersect'} : {})}}>
+    <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden', ...(cfg.feather ? FEATHER : {})}}>
       <svg viewBox={cfg.view} width="100%" height="100%" preserveAspectRatio="xMidYMin slice">
-        <image href={staticFile('slides/duo.png')} x={0} y={0} width={880} height={1168} />
-        <EyesAt {...HEADS.m} e={m} />
-        <EyesAt {...HEADS.sl} e={sl} />
+        <image href={staticFile(sc.src)} x={0} y={0} width={sc.w} height={sc.h} />
+        {sc.m && <EyesAt {...sc.m} e={m} />}
+        {sc.sl && <EyesAt {...sc.sl} e={sl} />}
       </svg>
     </div>
   );
@@ -85,7 +103,7 @@ const Cta: React.FC<{kind: 'mind' | 'fix'}> = ({kind}) => (
 );
 
 export const SlideView: React.FC<{slide: Slide}> = ({slide}) => {
-  const shot: Shot = slide.cta ? 'small' : slide.shot ?? (slide.card ? 'small' : 'two');
+  const shot: Shot = slide.shot ?? (slide.cta || slide.card ? 'small' : 'two');
   return (
     <AbsoluteFill style={{background: PAPER}}>
       <div style={{position: 'absolute', left: 80, right: 80, top: slide.big ? 130 : 110, textAlign: 'center', fontFamily: SANS, fontWeight: slide.big ? 800 : 700, fontSize: slide.big ? 64 : 44, lineHeight: 1.22, color: INK, letterSpacing: '-0.01em'}}>
