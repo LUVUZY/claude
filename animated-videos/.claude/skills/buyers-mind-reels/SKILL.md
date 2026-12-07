@@ -155,6 +155,14 @@ for the first ~3 s. Generic UIs only ("yourstore", no real app branding). ~20–
 **Owner verdict:** Search History liked most, Comment Section "a lil"; Typed & Deleted not mentioned. Make more
 Search History / Group Chat episodes first.
 
+### Short V2 format (Dec 7, 2026) — owner: 60 s V2 videos feel slow and don't go viral
+Owner disliked `FearOfLosing` (64 s, lecture-paced). Rebuilt as `WouldYouFlip` (33 s) and made `TwentyK` (37 s) from the owner's
+hook "$20,000 is easier than you think" (copied from a viral video). Rules for new V2 reels until told otherwise:
+- **30–40 s, ~100–110 words.** Hook = the spectacle/bet itself in frame 1 (spinning coin, money counter racing to the number).
+- Bigger visuals: pills 30–44 px, equations/closing 70–96 px, a new element about every second.
+- **Loop ending:** the last line comes back to the opening ("So… would you flip?", counter climbs to $20,000 again).
+- Money-math hooks work without outside stats ("200 × $100 = 400 × $50 = 40 × $500").
+
 ## 1. Script formula (150–170 words, 60–75 s spoken)
 
 Write in plain spoken English, short clauses, no jargon. Exactly this order:
