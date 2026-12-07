@@ -60,6 +60,8 @@ const World: React.FC<{s: number}> = ({s}) => {
 
       {/* D — the part nobody tells you (0,7200) */}
       <Pill x={0} y={6830} text="THE PART NOBODY TELLS YOU" size={32} s={s} at={22.3} />
+      <div style={{position: 'absolute', left: 0, top: 7080, translate: '-50% -50%', fontFamily: FONT, fontWeight: 900, fontSize: 210, color: '#F6F6F6', opacity: pop(s, 23.0) * (1 - fade(s, 25.9, 0.3)), scale: `${0.7 + 0.3 * pop(s, 23.0)}`, filter: 'drop-shadow(0 0 26px rgba(255,255,255,0.45))'}}>?</div>
+      <div style={{opacity: 1 - fade(s, 25.9, 0.3)}}><Caption x={0} y={7260} text="WHY DO THOSE 40 BUY?" s={s} at={24.3} size={26} /></div>
       <WordBox x={0} y={7030} w={520} h={120} text="GOOD PRODUCT" size={46} s={s} at={26.2} />
       <Cross x={0} y={7030} size={230} s={s} at={26.9} />
       <WordBox x={0} y={7230} w={680} h={130} text="UNDERSTOOD INSTANTLY" size={46} solid s={s} at={28.2} />
