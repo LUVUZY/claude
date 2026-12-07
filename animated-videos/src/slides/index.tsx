@@ -5,6 +5,7 @@ import {DECK01} from './deck01';
 import {DECK02} from './deck02';
 import {DECK03} from './deck03';
 import {DECK04} from './deck04';
+import {HOOKS} from './hooks';
 
 export const DECKS: Record<string, Slide[]> = {deck01: DECK01, deck02: DECK02, deck03: DECK03, deck04: DECK04};
 
@@ -38,4 +39,12 @@ export const DeckVideo: React.FC<{deck: string; music?: 'loud' | 'none'}> = ({de
       })}
     </AbsoluteFill>
   );
+};
+
+// Alternate hook slides: frame i = hook i of every deck in order (deck01 h1..h3, deck02 h1..h3, ...).
+const ALL_HOOKS = Object.values(HOOKS).flat();
+export const HOOK_COUNT = ALL_HOOKS.length;
+export const HookSlides: React.FC = () => {
+  const f = useCurrentFrame();
+  return <SlideView slide={ALL_HOOKS[Math.min(f, ALL_HOOKS.length - 1)]} />;
 };
