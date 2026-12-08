@@ -38,6 +38,7 @@ import {HundredK, HUNDREDK_FRAMES} from './HundredK';
 import {Penny, PENNY_FRAMES} from './Penny';
 import {OneSale, ONESALE_FRAMES} from './OneSale';
 import {Because, BECAUSE_FRAMES} from './Because';
+import {Boring, BORING_FRAMES} from './Boring';
 import {Deck, DECKS, DeckVideo, deckFrames, HookSlides, HOOK_COUNT} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
@@ -134,6 +135,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Deck06" component={Deck} defaultProps={{deck: 'deck06'}} durationInFrames={DECKS.deck06.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck07" component={Deck} defaultProps={{deck: 'deck07'}} durationInFrames={DECKS.deck07.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck08" component={Deck} defaultProps={{deck: 'deck08'}} durationInFrames={DECKS.deck08.length} fps={30} width={1080} height={1440} />
+    <Composition id="Deck09" component={Deck} defaultProps={{deck: 'deck09'}} durationInFrames={DECKS.deck09.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck01TikTok" component={DeckVideo} defaultProps={{deck: 'deck01'}} durationInFrames={deckFrames('deck01')} fps={30} width={1080} height={1920} />
     <Composition id="Deck02TikTok" component={DeckVideo} defaultProps={{deck: 'deck02'}} durationInFrames={deckFrames('deck02')} fps={30} width={1080} height={1920} />
     <Composition id="Deck03TikTok" component={DeckVideo} defaultProps={{deck: 'deck03'}} durationInFrames={deckFrames('deck03')} fps={30} width={1080} height={1920} />
@@ -155,6 +157,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BecauseTikTokNoSong" component={Because} defaultProps={{music: 'none' as const}} durationInFrames={BECAUSE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BecauseWide" component={Because} defaultProps={{wide: true}} durationInFrames={BECAUSE_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="BecauseWideNoSong" component={Because} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BECAUSE_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BoringTikTok" component={Boring} durationInFrames={BORING_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BoringTikTokNoSong" component={Boring} defaultProps={{music: 'none' as const}} durationInFrames={BORING_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BoringWide" component={Boring} defaultProps={{wide: true}} durationInFrames={BORING_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BoringWideNoSong" component={Boring} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BORING_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
