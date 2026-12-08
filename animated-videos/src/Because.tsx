@@ -32,8 +32,8 @@ const World: React.FC<{s: number}> = ({s}) => (
     <Dust x0={-700} x1={700} y0={-1200} y1={13500} n={200} />
 
     {/* A — the bet (0,700) */}
-    <Big y={640} s={s} at={0.3} size={150}>"BECAUSE"</Big>
-    <Ring x={0} y={930} r={110} pct={94} s={s} at={1.4} label="SAID YES" />
+    <Big y={600} s={s} at={0.3} size={150}>"BECAUSE"</Big>
+    <Ring x={0} y={850} r={100} pct={94} s={s} at={1.4} label="SAID YES" />
 
     {/* B — 1978, the copier, no reason (0,2400) */}
     <Pill x={0} y={1990} text="1978 · A BUSY COPY MACHINE" size={30} s={s} at={3.2} />
@@ -72,8 +72,8 @@ const World: React.FC<{s: number}> = ({s}) => (
 const CAM = [
   {t: 0, x: 0, y: 760, z: 1.0},
   {t: 2.8, x: 0, y: 770, z: 1.05},
-  {t: 3.1, x: 0, y: 2500, z: 1.0},
-  {t: 12.3, x: 0, y: 2510, z: 1.05},
+  {t: 3.1, x: 0, y: 2390, z: 1.0},
+  {t: 12.3, x: 0, y: 2400, z: 1.05},
   {t: 12.6, x: 0, y: 4700, z: 1.0},
   {t: 17.4, x: 0, y: 4710, z: 1.05},
   {t: 17.7, x: 0, y: 7290, z: 1.0},

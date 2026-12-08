@@ -336,3 +336,15 @@ The script also lists every still stretch ≥ 1.5 s, fix each one.
 - @thebuyersmind: 61 followers, 2,149 likes, 33 videos. Last 10 videos got 166–1,272 views. Best: Candy Kid 1,272; Grades 1,041. Worst: Less Time 166 (seller/B2B topic).
 - @cryothum: 112.3K followers, 3.9M likes, 40 videos, posts 1/day, every recent video horizontal 1024x576. Floor ~23K views; hits 340K–415K ("only shortcut to rich", "school called it cheating, business calls it a strategy", "your brain doesn't waste years on a goal it thinks is impossible").
 - Lessons: "school vs real-world money" wins on both accounts; cryothum hooks are 2nd-person identity statements about YOU, ours lead with "a study proved"; seller/B2B topics flop on the main feed; post 1/day, not 4 in a day; vertical did not clearly beat horizontal.
+
+## Analytics lessons (owner's TikTok analytics, Dec 8 2026)
+
+- Most viewers left at **0:01** on every video; average watch was 16–28%. The opening frame was dark with small hook text.
+  Fixed in `TikTokReel`: the hook title is auto-sized (up to 100px), fully visible on frame 0 (no fade-in), and the
+  world starts at 0.8 s, so the opening scene is already on screen at frame 0. Keep something big on frame 0, always.
+  The hook shift (−190 px) applies only to camera keys up to `hook.until + 0.1`, so later scenes keep their own framing.
+- Followers come from **character stories with a money/status twist** ("The kid who sold candy at recess…" 10 follows,
+  "The straight-A kid is probably going to work for a C student…" 5). Big-view abstract posts gave almost none.
+- Viewers find the account by searching "straight a student", "harvard", "princeton", "ugly people psychology":
+  put those words in captions when they fit.
+- Audience: 84% male, ~90% For You traffic, most active ~12–3 pm.
