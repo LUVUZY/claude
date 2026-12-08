@@ -10,7 +10,7 @@ import {Pack, Slide} from '../Slideshow';
 //  - Johnson & Goldstein (2003), Science, "Do Defaults Save Lives?": organ-donor consent, opt-in Germany 12% vs
 //    opt-out Austria 99.98%.
 
-const Stamps: React.FC<{slots: number; done: number; hi?: boolean}> = ({slots, done, hi}) => (
+export const Stamps: React.FC<{slots: number; done: number; hi?: boolean}> = ({slots, done, hi}) => (
   <div style={{width: 270, padding: 14, borderRadius: 18, background: hi ? '#FFD60A' : '#FFFFFF', border: '6px solid #121212', display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10, boxSizing: 'border-box'}}>
     {Array.from({length: slots}, (_, i) => (
       <div key={i} style={{width: 38, height: 38, borderRadius: 19, border: '4px solid #121212', background: i < done ? '#121212' : '#FFFFFF', boxSizing: 'border-box'}} />

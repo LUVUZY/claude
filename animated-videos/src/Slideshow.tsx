@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import './brand';
 
 // "Buyers Mind slideshows": TikTok photo-mode carousels (1080x1440, 3:4), one frame = one slide.
@@ -21,6 +21,7 @@ type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'desk' | 'deskSmall' | 'ment
 export type Opt = {label: string; sub?: string; art?: React.ReactNode; good?: boolean; bad?: boolean};
 export type Slide = {
   text: string;
+  sub?: string; // small grey line under the text (listicle explanations)
   big?: boolean; // short punchy line: larger type
   shot?: Shot;
   m?: Eyes; // mentor eyes
@@ -66,19 +67,27 @@ const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
   if (shot === 'none') return null;
   const cfg = SHOTS[shot];
   const sc = SCENES[cfg.scene];
+  // Same framing as an SVG viewBox with "xMidYMin slice", but drawn with Remotion's <Img>, which waits for the picture
+  // to load before the frame is captured (an SVG <image> could show the previous slide's art).
+  const [vx, vy, vw, vh] = cfg.view.split(' ').map(Number);
+  const k = Math.max(cfg.w / vw, cfg.h / vh);
+  const ox = (cfg.w - vw * k) / 2 - vx * k;
+  const oy = -vy * k;
   return (
     <div style={{position: 'absolute', left: cfg.left, top: cfg.top, width: cfg.w, height: cfg.h, overflow: 'hidden', ...(cfg.feather ? FEATHER : {})}}>
-      <svg viewBox={cfg.view} width="100%" height="100%" preserveAspectRatio="xMidYMin slice">
-        <image href={staticFile(sc.src)} x={0} y={0} width={sc.w} height={sc.h} />
-        {sc.m && <EyesAt {...sc.m} e={m} />}
-        {sc.sl && <EyesAt {...sc.sl} e={sl} />}
-      </svg>
+      <div style={{position: 'absolute', left: ox, top: oy, width: sc.w * k, height: sc.h * k}}>
+        <Img src={staticFile(sc.src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+        <svg viewBox={`0 0 ${sc.w} ${sc.h}`} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
+          {sc.m && <EyesAt {...sc.m} e={m} />}
+          {sc.sl && <EyesAt {...sc.sl} e={sl} />}
+        </svg>
+      </div>
     </div>
   );
 };
 
-const Card: React.FC<{c: NonNullable<Slide['card']>}> = ({c}) => (
-  <div style={{position: 'absolute', left: 90, right: 90, top: 300, background: '#FFFFFF', border: `6px solid ${INK}`, borderRadius: 30, boxShadow: `12px 12px 0 ${INK}`, padding: '28px 30px 30px', boxSizing: 'border-box'}}>
+const Card: React.FC<{c: NonNullable<Slide['card']>; top?: number}> = ({c, top = 300}) => (
+  <div style={{position: 'absolute', left: 90, right: 90, top, background: '#FFFFFF', border: `6px solid ${INK}`, borderRadius: 30, boxShadow: `12px 12px 0 ${INK}`, padding: '28px 30px 30px', boxSizing: 'border-box'}}>
     {c.title && <div style={{textAlign: 'center', fontFamily: SANS, fontWeight: 900, fontSize: 34, letterSpacing: '0.04em', color: INK, marginBottom: 20, textTransform: 'uppercase'}}>{c.title}</div>}
     <div style={{display: 'flex', gap: 22, justifyContent: 'center'}}>
       {c.opts.map((o, i) => (
@@ -108,8 +117,9 @@ export const SlideView: React.FC<{slide: Slide}> = ({slide}) => {
     <AbsoluteFill style={{background: PAPER}}>
       <div style={{position: 'absolute', left: 80, right: 80, top: slide.big ? 130 : 110, textAlign: 'center', fontFamily: SANS, fontWeight: slide.big ? 800 : 700, fontSize: slide.big ? 64 : 44, lineHeight: 1.22, color: INK, letterSpacing: '-0.01em'}}>
         {slide.text}
+        {slide.sub && <div style={{marginTop: 14, fontSize: 32, fontWeight: 500, lineHeight: 1.3, color: '#5E5A52', letterSpacing: 0}}>{slide.sub}</div>}
       </div>
-      {slide.card && <Card c={slide.card} />}
+      {slide.card && <Card c={slide.card} top={slide.sub ? 370 : 300} />}
       {slide.cta && <Cta kind={slide.cta} />}
       <Duo shot={shot} m={slide.m ?? 'open'} sl={slide.sl ?? 'open'} />
     </AbsoluteFill>
