@@ -37,6 +37,7 @@ import {TwentyK, TWENTYK_FRAMES} from './TwentyK';
 import {HundredK, HUNDREDK_FRAMES} from './HundredK';
 import {Penny, PENNY_FRAMES} from './Penny';
 import {OneSale, ONESALE_FRAMES} from './OneSale';
+import {Because, BECAUSE_FRAMES} from './Because';
 import {Deck, DECKS, DeckVideo, deckFrames, HookSlides, HOOK_COUNT} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
@@ -150,6 +151,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="OneSaleTikTokNoSong" component={OneSale} defaultProps={{music: 'none' as const}} durationInFrames={ONESALE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="OneSaleWide" component={OneSale} defaultProps={{wide: true}} durationInFrames={ONESALE_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="OneSaleWideNoSong" component={OneSale} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={ONESALE_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BecauseTikTok" component={Because} durationInFrames={BECAUSE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BecauseTikTokNoSong" component={Because} defaultProps={{music: 'none' as const}} durationInFrames={BECAUSE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BecauseWide" component={Because} defaultProps={{wide: true}} durationInFrames={BECAUSE_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BecauseWideNoSong" component={Because} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={BECAUSE_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
