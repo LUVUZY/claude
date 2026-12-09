@@ -40,6 +40,8 @@ import {OneSale, ONESALE_FRAMES} from './OneSale';
 import {Because, BECAUSE_FRAMES} from './Because';
 import {Boring, BORING_FRAMES} from './Boring';
 import {LawnKid, LAWNKID_FRAMES} from './LawnKid';
+import {Tall, TALL_FRAMES} from './Tall';
+import {Water, WATER_FRAMES} from './Water';
 import {Deck, DECKS, DeckVideo, deckFrames, HookSlides, HOOK_COUNT} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
@@ -166,6 +168,14 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LawnKidTikTokNoSong" component={LawnKid} defaultProps={{music: 'none' as const}} durationInFrames={LAWNKID_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LawnKidWide" component={LawnKid} defaultProps={{wide: true}} durationInFrames={LAWNKID_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LawnKidWideNoSong" component={LawnKid} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={LAWNKID_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="TallTikTok" component={Tall} durationInFrames={TALL_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TallTikTokNoSong" component={Tall} defaultProps={{music: 'none' as const}} durationInFrames={TALL_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TallWide" component={Tall} defaultProps={{wide: true}} durationInFrames={TALL_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="TallWideNoSong" component={Tall} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={TALL_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="WaterTikTok" component={Water} durationInFrames={WATER_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="WaterTikTokNoSong" component={Water} defaultProps={{music: 'none' as const}} durationInFrames={WATER_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="WaterWide" component={Water} defaultProps={{wide: true}} durationInFrames={WATER_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="WaterWideNoSong" component={Water} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={WATER_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
