@@ -42,6 +42,7 @@ import {Boring, BORING_FRAMES} from './Boring';
 import {LawnKid, LAWNKID_FRAMES} from './LawnKid';
 import {Tall, TALL_FRAMES} from './Tall';
 import {Water, WATER_FRAMES} from './Water';
+import {Mog, MOG_FRAMES} from './Mog';
 import {Deck, DECKS, DeckVideo, deckFrames, HookSlides, HOOK_COUNT} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
@@ -177,6 +178,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WaterTikTokNoSong" component={Water} defaultProps={{music: 'none' as const}} durationInFrames={WATER_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="WaterWide" component={Water} defaultProps={{wide: true}} durationInFrames={WATER_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="WaterWideNoSong" component={Water} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={WATER_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="MogTikTok" component={Mog} durationInFrames={MOG_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MogTikTokNoSong" component={Mog} defaultProps={{music: 'none' as const}} durationInFrames={MOG_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MogWide" component={Mog} defaultProps={{wide: true}} durationInFrames={MOG_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="MogWideNoSong" component={Mog} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={MOG_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
