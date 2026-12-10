@@ -44,6 +44,7 @@ import {Tall, TALL_FRAMES} from './Tall';
 import {Water, WATER_FRAMES} from './Water';
 import {Mog, MOG_FRAMES} from './Mog';
 import {Laughed, LAUGHED_FRAMES} from './Laughed';
+import {CarWash, CARWASH_FRAMES} from './CarWash';
 import {Deck, DECKS, DeckVideo, deckFrames, HookSlides, HOOK_COUNT} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
@@ -142,6 +143,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Deck08" component={Deck} defaultProps={{deck: 'deck08'}} durationInFrames={DECKS.deck08.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck09" component={Deck} defaultProps={{deck: 'deck09'}} durationInFrames={DECKS.deck09.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck10" component={Deck} defaultProps={{deck: 'deck10'}} durationInFrames={DECKS.deck10.length} fps={30} width={1080} height={1440} />
+    <Composition id="Deck11" component={Deck} defaultProps={{deck: 'deck11'}} durationInFrames={DECKS.deck11.length} fps={30} width={1180} height={1440} />
     <Composition id="Deck01TikTok" component={DeckVideo} defaultProps={{deck: 'deck01'}} durationInFrames={deckFrames('deck01')} fps={30} width={1080} height={1920} />
     <Composition id="Deck02TikTok" component={DeckVideo} defaultProps={{deck: 'deck02'}} durationInFrames={deckFrames('deck02')} fps={30} width={1080} height={1920} />
     <Composition id="Deck03TikTok" component={DeckVideo} defaultProps={{deck: 'deck03'}} durationInFrames={deckFrames('deck03')} fps={30} width={1080} height={1920} />
@@ -187,6 +189,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LaughedTikTokNoSong" component={Laughed} defaultProps={{music: 'none' as const}} durationInFrames={LAUGHED_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LaughedWide" component={Laughed} defaultProps={{wide: true}} durationInFrames={LAUGHED_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LaughedWideNoSong" component={Laughed} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={LAUGHED_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CarWashTikTok" component={CarWash} durationInFrames={CARWASH_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CarWashTikTokNoSong" component={CarWash} defaultProps={{music: 'none' as const}} durationInFrames={CARWASH_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CarWashWide" component={CarWash} defaultProps={{wide: true}} durationInFrames={CARWASH_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="CarWashWideNoSong" component={CarWash} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={CARWASH_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />
