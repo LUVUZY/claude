@@ -17,7 +17,7 @@ const GREEN = '#1E9E5A';
 const SANS = 'Inter, sans-serif';
 
 export type Eyes = 'open' | 'flat' | 'happy' | 'wide';
-type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'desk' | 'deskSmall' | 'mentorSit' | 'sellerDesk' | 'think' | 'none';
+type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'desk' | 'deskSmall' | 'mentorSit' | 'sellerDesk' | 'think' | 'stress' | 'shrug' | 'present' | 'point' | 'argue' | 'counter' | 'deal' | 'whisper' | 'phone' | 'walk' | 'walkSmall' | 'counterSmall' | 'none';
 export type Opt = {label: string; sub?: string; art?: React.ReactNode; good?: boolean; bad?: boolean};
 export type Slide = {
   text: string;
@@ -41,6 +41,17 @@ const SCENES: Record<string, {src: string; w: number; h: number; m?: Head; sl?: 
   mentorSit: {src: 'slides/mentor.jpg', w: 1744, h: 2336, m: {x: 850, y: 1000, k: 2.2}},
   sellerDesk: {src: 'slides/seller.jpg', w: 1744, h: 2336, sl: {x: 929, y: 845, k: 2.4}},
   think: {src: 'slides/think.jpg', w: 1744, h: 2336, sl: {x: 900, y: 950, k: 2.8}},
+  // Pose library (Dec 13): more body language, same characters and style.
+  stress: {src: 'slides/stress.jpg', w: 1744, h: 2336, sl: {x: 832, y: 1320, k: 1.9}},
+  shrug: {src: 'slides/shrug.jpg', w: 1744, h: 2336, sl: {x: 776, y: 1140, k: 2.2}},
+  present: {src: 'slides/present.jpg', w: 1744, h: 2336, sl: {x: 672, y: 1020, k: 2.5}},
+  point: {src: 'slides/point.jpg', w: 1744, h: 2336, m: {x: 848, y: 1060, k: 2.7}},
+  argue: {src: 'slides/argue.jpg', w: 1744, h: 2336, m: {x: 337, y: 1220, k: 1.9}, sl: {x: 1387, y: 1220, k: 1.9}},
+  counter: {src: 'slides/counter.jpg', w: 1744, h: 2336, sl: {x: 864, y: 1200, k: 0.8}},
+  deal: {src: 'slides/deal.jpg', w: 1744, h: 2336, m: {x: 376, y: 1100, k: 1.9}, sl: {x: 1364, y: 1112, k: 1.9}},
+  whisper: {src: 'slides/whisper.jpg', w: 1744, h: 2336, m: {x: 672, y: 1200, k: 2.0}, sl: {x: 1224, y: 1300, k: 2.3}},
+  phone: {src: 'slides/phone.jpg', w: 1744, h: 2336, sl: {x: 928, y: 1100, k: 2.8}},
+  walk: {src: 'slides/walk.jpg', w: 1744, h: 2336, m: {x: 612, y: 1168, k: 0.9}, sl: {x: 1124, y: 1180, k: 0.85}},
 };
 const EyesAt: React.FC<Head & {e: Eyes}> = ({x, y, k, e}) => {
   const xs = [x - 20 * k, x + 20 * k];
@@ -61,6 +72,18 @@ const SHOTS: Record<Exclude<Shot, 'none'>, {scene: string; left: number; top: nu
   mentorSit: {scene: 'mentorSit', left: 0, top: 330, w: 1080, h: 1110, view: '250 600 1300 1336'},
   sellerDesk: {scene: 'sellerDesk', left: 0, top: 330, w: 1080, h: 1110, view: '-40 430 1824 1874'},
   think: {scene: 'think', left: 0, top: 330, w: 1080, h: 1110, view: '250 480 1300 1336'},
+  stress: {scene: 'stress', left: 0, top: 330, w: 1080, h: 1110, view: '110 740 1444 1484'},
+  shrug: {scene: 'shrug', left: 0, top: 330, w: 1080, h: 1110, view: '0 544 1744 1792'},
+  present: {scene: 'present', left: 0, top: 330, w: 1080, h: 1110, view: '0 420 1744 1792'},
+  point: {scene: 'point', left: 0, top: 330, w: 1080, h: 1110, view: '126 490 1444 1484'},
+  argue: {scene: 'argue', left: 0, top: 330, w: 1080, h: 1110, view: '0 540 1744 1792'},
+  counter: {scene: 'counter', left: 0, top: 560, w: 1080, h: 860, view: '0 900 1744 1389'},
+  deal: {scene: 'deal', left: 0, top: 330, w: 1080, h: 1110, view: '0 420 1744 1792'},
+  whisper: {scene: 'whisper', left: 0, top: 330, w: 1080, h: 1110, view: '0 530 1744 1792'},
+  phone: {scene: 'phone', left: 0, top: 330, w: 1080, h: 1110, view: '206 480 1444 1484'},
+  walk: {scene: 'walk', left: 0, top: 560, w: 1080, h: 860, view: '0 900 1744 1389'},
+  walkSmall: {scene: 'walk', left: 140, top: 840, w: 800, h: 600, view: '0 990 1744 1308', feather: true},
+  counterSmall: {scene: 'counter', left: 140, top: 840, w: 800, h: 600, view: '0 1040 1744 1308', feather: true},
 };
 
 const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {

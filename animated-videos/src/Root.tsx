@@ -46,6 +46,7 @@ import {Mog, MOG_FRAMES} from './Mog';
 import {Laughed, LAUGHED_FRAMES} from './Laughed';
 import {CarWash, CARWASH_FRAMES} from './CarWash';
 import {Teacher, TEACHER_FRAMES} from './Teacher';
+import {Janitor, JANITOR_FRAMES} from './Janitor';
 import {Deck, DECKS, DeckVideo, deckFrames, HookSlides, HOOK_COUNT} from './slides';
 import {CaseFile, CASE_FILE_FRAMES} from './CaseFile';
 import {SearchHistory, SEARCH_FRAMES, CommentSection, COMMENT_FRAMES, TypedDeleted, DM_FRAMES} from './NativeReels';
@@ -146,6 +147,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Deck10" component={Deck} defaultProps={{deck: 'deck10'}} durationInFrames={DECKS.deck10.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck11" component={Deck} defaultProps={{deck: 'deck11'}} durationInFrames={DECKS.deck11.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck12" component={Deck} defaultProps={{deck: 'deck12'}} durationInFrames={DECKS.deck12.length} fps={30} width={1080} height={1440} />
+    <Composition id="Deck13" component={Deck} defaultProps={{deck: 'deck13'}} durationInFrames={DECKS.deck13.length} fps={30} width={1080} height={1440} />
     <Composition id="Deck01TikTok" component={DeckVideo} defaultProps={{deck: 'deck01'}} durationInFrames={deckFrames('deck01')} fps={30} width={1080} height={1920} />
     <Composition id="Deck02TikTok" component={DeckVideo} defaultProps={{deck: 'deck02'}} durationInFrames={deckFrames('deck02')} fps={30} width={1080} height={1920} />
     <Composition id="Deck03TikTok" component={DeckVideo} defaultProps={{deck: 'deck03'}} durationInFrames={deckFrames('deck03')} fps={30} width={1080} height={1920} />
@@ -199,6 +201,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TeacherTikTokNoSong" component={Teacher} defaultProps={{music: 'none' as const}} durationInFrames={TEACHER_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TeacherWide" component={Teacher} defaultProps={{wide: true}} durationInFrames={TEACHER_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="TeacherWideNoSong" component={Teacher} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={TEACHER_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="JanitorTikTok" component={Janitor} durationInFrames={JANITOR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="JanitorTikTokNoSong" component={Janitor} defaultProps={{music: 'none' as const}} durationInFrames={JANITOR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="JanitorWide" component={Janitor} defaultProps={{wide: true}} durationInFrames={JANITOR_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="JanitorWideNoSong" component={Janitor} defaultProps={{wide: true, music: 'none' as const}} durationInFrames={JANITOR_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GradesTikTok" component={Grades} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesTikTokNoSong" component={Grades} defaultProps={{music: 'none' as const}} durationInFrames={GRADES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="GradesWide" component={Grades} defaultProps={{wide: true}} durationInFrames={GRADES_FRAMES} fps={30} width={1920} height={1080} />

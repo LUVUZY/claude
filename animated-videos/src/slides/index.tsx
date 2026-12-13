@@ -13,9 +13,10 @@ import {DECK09} from './deck09';
 import {DECK10} from './deck10';
 import {DECK11} from './deck11';
 import {DECK12} from './deck12';
+import {DECK13} from './deck13';
 import {HOOKS} from './hooks';
 
-export const DECKS: Record<string, Slide[]> = {deck01: DECK01, deck02: DECK02, deck03: DECK03, deck04: DECK04, deck05: DECK05, deck06: DECK06, deck07: DECK07, deck08: DECK08, deck09: DECK09, deck10: DECK10, deck11: DECK11, deck12: DECK12};
+export const DECKS: Record<string, Slide[]> = {deck01: DECK01, deck02: DECK02, deck03: DECK03, deck04: DECK04, deck05: DECK05, deck06: DECK06, deck07: DECK07, deck08: DECK08, deck09: DECK09, deck10: DECK10, deck11: DECK11, deck12: DECK12, deck13: DECK13};
 
 // Photo-mode stills: one frame = one slide.
 export const Deck: React.FC<{deck: string}> = ({deck}) => {
