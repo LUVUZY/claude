@@ -17,7 +17,7 @@ const GREEN = '#1E9E5A';
 const SANS = 'Inter, sans-serif';
 
 export type Eyes = 'open' | 'flat' | 'happy' | 'wide';
-type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'desk' | 'deskSmall' | 'mentorSit' | 'sellerDesk' | 'think' | 'stress' | 'shrug' | 'present' | 'point' | 'argue' | 'counter' | 'deal' | 'whisper' | 'phone' | 'walk' | 'walkSmall' | 'counterSmall' | 'none';
+type Shot = 'two' | 'mentor' | 'seller' | 'small' | 'desk' | 'deskSmall' | 'mentorSit' | 'sellerDesk' | 'think' | 'stress' | 'shrug' | 'present' | 'point' | 'argue' | 'counter' | 'deal' | 'whisper' | 'phone' | 'walk' | 'walkSmall' | 'counterSmall' | 'table' | 'lineup' | 'interro' | 'shoulders' | 'hug' | 'chest' | 'tie' | 'pat' | 'none';
 export type Opt = {label: string; sub?: string; art?: React.ReactNode; good?: boolean; bad?: boolean};
 export type Slide = {
   text: string;
@@ -26,8 +26,11 @@ export type Slide = {
   shot?: Shot;
   m?: Eyes; // mentor eyes
   sl?: Eyes; // seller eyes
+  cr?: Eyes; // extra characters' eyes (crowd scenes)
   card?: {title?: string; opts: Opt[]; source?: string};
   cta?: 'mind' | 'fix';
+  stamp?: string; // red rubber-stamp word over the art (e.g. GUILTY)
+  stampTop?: number;
 };
 
 // Characters: one illustrated two-shot (public/slides/duo.png, 880x1168 coordinate space, generated for us with
@@ -35,7 +38,7 @@ export type Slide = {
 // Each scene is one illustrated picture (generated for us with Higgsfield from a text prompt, styled on duo.png).
 // Eyes are drawn on top so expressions change per slide; `k` scales the eyes to the head size.
 type Head = {x: number; y: number; k: number};
-const SCENES: Record<string, {src: string; w: number; h: number; m?: Head; sl?: Head}> = {
+const SCENES: Record<string, {src: string; w: number; h: number; m?: Head; sl?: Head; x?: Head[]}> = {
   duo: {src: 'slides/duo.png', w: 880, h: 1168, m: {x: 250, y: 642, k: 1}, sl: {x: 744, y: 656, k: 1}},
   desk: {src: 'slides/desk.jpg', w: 1744, h: 2336, m: {x: 302, y: 1386, k: 0.72}, sl: {x: 1338, y: 1402, k: 0.72}},
   mentorSit: {src: 'slides/mentor.jpg', w: 1744, h: 2336, m: {x: 850, y: 1000, k: 2.2}},
@@ -52,6 +55,15 @@ const SCENES: Record<string, {src: string; w: number; h: number; m?: Head; sl?: 
   whisper: {src: 'slides/whisper.jpg', w: 1744, h: 2336, m: {x: 672, y: 1200, k: 2.0}, sl: {x: 1224, y: 1300, k: 2.3}},
   phone: {src: 'slides/phone.jpg', w: 1744, h: 2336, sl: {x: 928, y: 1100, k: 2.8}},
   walk: {src: 'slides/walk.jpg', w: 1744, h: 2336, m: {x: 612, y: 1168, k: 0.9}, sl: {x: 1124, y: 1180, k: 0.85}},
+  // Dec 13 b: touchy poses + murder-mystery cast (x = extra suspects' heads).
+  table: {src: 'slides/table.jpg', w: 1744, h: 2336, sl: {x: 867, y: 1090, k: 0.75}, x: [{x: 477, y: 1100, k: 0.75}, {x: 1273, y: 1100, k: 0.75}, {x: 190, y: 1300, k: 0.7}, {x: 1550, y: 1300, k: 0.7}, {x: 170, y: 1700, k: 0.7}, {x: 1575, y: 1700, k: 0.7}]},
+  lineup: {src: 'slides/lineup.jpg', w: 1744, h: 2336, sl: {x: 877, y: 1000, k: 0.6}, x: [{x: 150, y: 1000, k: 0.6}, {x: 397, y: 1000, k: 0.6}, {x: 637, y: 1000, k: 0.6}, {x: 1117, y: 1000, k: 0.6}, {x: 1357, y: 1000, k: 0.6}, {x: 1597, y: 1000, k: 0.6}]},
+  interro: {src: 'slides/interro.jpg', w: 1744, h: 2336, sl: {x: 880, y: 1140, k: 1.75}},
+  shoulders: {src: 'slides/shoulders.jpg', w: 1744, h: 2336, m: {x: 877, y: 760, k: 1.75}, sl: {x: 877, y: 1440, k: 1.75}},
+  hug: {src: 'slides/hug.jpg', w: 1744, h: 2336, m: {x: 550, y: 1217, k: 2.1}, sl: {x: 1143, y: 1250, k: 2.1}},
+  chest: {src: 'slides/chest.jpg', w: 1744, h: 2336, m: {x: 640, y: 1100, k: 2.1}, sl: {x: 1150, y: 1117, k: 2.1}},
+  tie: {src: 'slides/tie.jpg', w: 1744, h: 2336, m: {x: 725, y: 1067, k: 2.1}, sl: {x: 1095, y: 1200, k: 2.0}},
+  pat: {src: 'slides/pat.jpg', w: 1744, h: 2336, m: {x: 497, y: 1233, k: 2.1}, sl: {x: 900, y: 1500, k: 1.8}},
 };
 const EyesAt: React.FC<Head & {e: Eyes}> = ({x, y, k, e}) => {
   const xs = [x - 20 * k, x + 20 * k];
@@ -84,9 +96,17 @@ const SHOTS: Record<Exclude<Shot, 'none'>, {scene: string; left: number; top: nu
   walk: {scene: 'walk', left: 0, top: 560, w: 1080, h: 860, view: '0 900 1744 1389'},
   walkSmall: {scene: 'walk', left: 140, top: 840, w: 800, h: 600, view: '0 990 1744 1308', feather: true},
   counterSmall: {scene: 'counter', left: 140, top: 840, w: 800, h: 600, view: '0 1040 1744 1308', feather: true},
+  table: {scene: 'table', left: 0, top: 430, w: 1080, h: 1010, view: '0 705 1744 1631'},
+  lineup: {scene: 'lineup', left: 0, top: 430, w: 1080, h: 1010, view: '0 705 1744 1631'},
+  interro: {scene: 'interro', left: 0, top: 330, w: 1080, h: 1110, view: '0 544 1744 1792'},
+  shoulders: {scene: 'shoulders', left: 0, top: 330, w: 1080, h: 1110, view: '0 260 1744 1792'},
+  hug: {scene: 'hug', left: 0, top: 330, w: 1080, h: 1110, view: '0 544 1744 1792'},
+  chest: {scene: 'chest', left: 0, top: 330, w: 1080, h: 1110, view: '0 544 1744 1792'},
+  tie: {scene: 'tie', left: 0, top: 330, w: 1080, h: 1110, view: '0 544 1744 1792'},
+  pat: {scene: 'pat', left: 0, top: 330, w: 1080, h: 1110, view: '0 544 1744 1792'},
 };
 
-const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
+const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes; cr?: Eyes}> = ({shot, m, sl, cr = 'open'}) => {
   if (shot === 'none') return null;
   const cfg = SHOTS[shot];
   const sc = SCENES[cfg.scene];
@@ -103,6 +123,7 @@ const Duo: React.FC<{shot: Shot; m: Eyes; sl: Eyes}> = ({shot, m, sl}) => {
         <svg viewBox={`0 0 ${sc.w} ${sc.h}`} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
           {sc.m && <EyesAt {...sc.m} e={m} />}
           {sc.sl && <EyesAt {...sc.sl} e={sl} />}
+          {sc.x?.map((h, i) => <EyesAt key={i} {...h} e={cr} />)}
         </svg>
       </div>
     </div>
@@ -134,17 +155,24 @@ const Cta: React.FC<{kind: 'mind' | 'fix'}> = ({kind}) => (
   </div>
 );
 
+const Stamp: React.FC<{text: string; top: number}> = ({text, top}) => (
+  <div style={{position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>
+    <div style={{rotate: '-8deg', border: `10px solid ${RED}`, borderRadius: 18, padding: '6px 34px', color: RED, fontFamily: SANS, fontWeight: 900, fontSize: 120, letterSpacing: '0.06em', background: 'rgba(243,237,225,0.82)', boxShadow: `0 0 0 4px rgba(243,237,225,0.82)`}}>{text}</div>
+  </div>
+);
+
 export const SlideView: React.FC<{slide: Slide}> = ({slide}) => {
   const shot: Shot = slide.shot ?? (slide.cta || slide.card ? 'small' : 'two');
   return (
     <AbsoluteFill style={{background: PAPER}}>
       <div style={{position: 'absolute', left: 80, right: 80, top: slide.big ? 130 : 110, textAlign: 'center', fontFamily: SANS, fontWeight: slide.big ? 800 : 700, fontSize: slide.big ? 64 : 44, lineHeight: 1.22, color: INK, letterSpacing: '-0.01em'}}>
         {slide.text}
-        {slide.sub && <div style={{marginTop: 14, fontSize: 32, fontWeight: 500, lineHeight: 1.3, color: '#5E5A52', letterSpacing: 0}}>{slide.sub}</div>}
+        {slide.sub && <div style={{marginTop: 16, fontSize: 38, fontWeight: 600, lineHeight: 1.3, color: '#3E3A33', letterSpacing: 0}}>{slide.sub}</div>}
       </div>
       {slide.card && <Card c={slide.card} top={slide.sub ? 370 : 300} />}
       {slide.cta && <Cta kind={slide.cta} />}
-      <Duo shot={shot} m={slide.m ?? 'open'} sl={slide.sl ?? 'open'} />
+      <Duo shot={shot} m={slide.m ?? 'open'} sl={slide.sl ?? 'open'} cr={slide.cr} />
+      {slide.stamp && <Stamp text={slide.stamp} top={slide.stampTop ?? 620} />}
     </AbsoluteFill>
   );
 };
