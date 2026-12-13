@@ -1,35 +1,32 @@
 import {Slide} from '../Slideshow';
 
-// Deck 14 — "Who's the murderer? (The victim: your wallet.)" Our own format: a running-gag mystery. Each scenario is an
-// everyday money trap shown on the suspects (round table / lineup); every reveal is the same answer — the businessman
-// (yellow tie) — with a one-line explanation of the tactic. No statistics; the tactics are common, well-known pricing and
-// retail practices described in plain words.
+// Deck 14 — "Who's the murderer? The victim: your wallet." Our own running-gag format. Every case points at an obvious
+// coloured-tie suspect; every reveal is the businessman (yellow tie) with a joke business reason. One new scene per case
+// and a different businessman pose per reveal — no picture is used twice. Plain layout: text on top, art below,
+// nothing laid over the art. No statistics.
 
-const S = (n: number, text: string, shot: 'table' | 'lineup'): Slide => ({shot, text: `Scenario ${n}: ${text}`, sub: 'Who did it?', cr: 'wide', sl: 'open'});
-const R = (sub: string, shot: Slide['shot'], sl: 'flat' | 'happy' = 'flat'): Slide => ({shot, text: 'The businessman.', big: true, sub, sl, stamp: 'GUILTY', stampTop: 1130});
+type Sh = Slide['shot'];
+const Case = (n: number, text: string, shot: Sh, cr: 'wide' | 'happy' | 'flat' = 'wide'): Slide => ({shot, text: `Case ${n}: ${text}`, big: true, cr});
+const It = (sub: string, shot: Sh, sl: 'flat' | 'happy' = 'flat'): Slide => ({shot, text: 'It was the businessman.', big: true, sub, sl});
 
 export const DECK14: Slide[] = [
-  {shot: 'table', text: "Who's the murderer?", big: true, sub: 'The victim: your wallet. 10 scenarios.', cr: 'open', sl: 'open'},
-  S(1, 'You went in for milk. You left with $60 of stuff.', 'table'),
-  R('He put the milk all the way in the back.', 'interro'),
-  S(2, 'Your "free trial" turned into a $15 charge.', 'lineup'),
-  R("He knew you'd forget to cancel.", 'phone', 'happy'),
-  S(3, '$9.99 felt like $9.', 'table'),
-  R('He knows you only read the first number.', 'present'),
-  S(4, 'You bought the large popcorn. It was "only 50¢ more."', 'lineup'),
-  R('He priced the medium so the large looked like a steal.', 'sellerDesk', 'happy'),
-  S(5, 'You "saved" 40% on a jacket you didn\'t need.', 'table'),
-  R('He showed you a bigger "before" price first.', 'counter'),
-  S(6, 'You bought it because there were "only 2 left."', 'lineup'),
-  R('He knows rare feels valuable.', 'shrug', 'happy'),
-  S(7, 'The hotel was $89 a night. Then came the fees.', 'table'),
-  R('He showed you the small number first.', 'interro', 'happy'),
-  S(8, 'You added a $12 thing just to get free shipping.', 'lineup'),
-  R('He set the free shipping line just above your cart.', 'think'),
-  S(9, "The game was free. You've spent $50 on skins.", 'table'),
-  R('He made the first step free.', 'phone'),
-  S(10, 'You signed up because "everyone\'s using it."', 'lineup'),
-  R('He knows you follow the crowd.', 'present', 'happy'),
+  {shot: 'table', text: "Who's the murderer?", big: true, sub: 'The victim: your wallet.', cr: 'open', sl: 'open'},
+  Case(1, 'Red was holding the knife.', 'caseRed'),
+  It('He sold Red the knife. Then the knife block. Then the warranty.', 'present', 'happy'),
+  Case(2, 'Blue was caught on camera.', 'caseBlue', 'happy'),
+  It('He sold the cameras. $9.99 a month. Forever.', 'interro'),
+  Case(3, 'Green ran from the scene.', 'caseGreen'),
+  It('Green was running to his "today only" sale.', 'smug'),
+  Case(4, "Purple was holding the victim's wallet.", 'casePurple'),
+  It("He's the one who emptied it.", 'sellerDesk', 'happy'),
+  Case(5, 'Orange had no alibi.', 'caseOrange'),
+  It('Orange was stuck in his checkout line. Buying gum.', 'counter', 'happy'),
+  Case(6, 'Pink confessed.', 'casePink', 'flat'),
+  It('He told Pink "everyone\'s doing it."', 'shrug', 'happy'),
+  Case(7, 'Nobody was in the room.', 'caseRoom'),
+  It('He was there. In the fine print.', 'think'),
+  Case(8, 'The victim was home alone.', 'caseVictim', 'flat'),
+  It('One-click checkout. At 2 a.m.', 'phone', 'happy'),
   {shot: 'lineup', text: 'Every. Single. Time.', big: true, cr: 'flat', sl: 'happy'},
   {shot: 'small', text: 'Learn his tricks before he uses them on you.', cta: 'mind', m: 'happy', sl: 'happy'},
 ];

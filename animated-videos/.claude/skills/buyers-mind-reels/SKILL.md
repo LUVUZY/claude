@@ -348,3 +348,9 @@ The script also lists every still stretch ≥ 1.5 s, fix each one.
 - Viewers find the account by searching "straight a student", "harvard", "princeton", "ugly people psychology":
   put those words in captions when they fit.
 - Audience: 84% male, ~90% For You traffic, most active ~12–3 pm.
+
+## Slideshow design rules (owner feedback, Dec 13 2026)
+- No tilted/rotated stamps, badges or text ("the Claude tilt"). Keep the plain compel-like layout: short text on top, art below, nothing laid over the art.
+- Don't reuse the same picture across a deck. Each scenario/beat gets its own scene, and each repeated reveal uses a different pose. The pose library lives in public/slides (see SCENES in src/Slideshow.tsx); generate new scenes with Higgsfield (duo reference 26106f35-09e0-472a-94ab-3f0deeb114c2) when a deck needs them.
+- Write for skimmers: one short spoken line per slide, plain words.
+- "Who's the murderer?" format: the round-table cover was liked. Scenarios should point at an obvious colored-tie suspect, and the reveal is always the businessman with a funny business reason.
